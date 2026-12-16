@@ -49,7 +49,7 @@
       name: "Crazy Chess",
       initials: "CC",
       categories: "Game",
-      links: {},
+      links: { webgl: "play/crazy-chess/index.html" },
       info: "An unconventional, chaotic take on chess strategy where familiar rules are pushed to their limits."
     },
     digestive: {
