@@ -1,0 +1,521 @@
+/* ==========================================================================
+   MGG Portfolio — interactions
+   - multi-category filtering
+   - platform modal (WebGL / APK / Windows / Web)
+   - smooth scrolling, scroll-spy, back-to-top
+   - ambient particle field
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------ data */
+
+  /**
+   * Project metadata.
+   * `links` holds real URLs once a build is published.
+   * Leave a key out (or set it to null) and the modal shows a graceful
+   * "coming soon" state instead of a dead button.
+   */
+  const PROJECTS = {
+    masar: {
+      name: "MASAR",
+      initials: "M",
+      categories: "Game",
+      links: {},
+      info: "An open-world historical adventure exploring heritage-inspired landscapes, traversal and discovery."
+    },
+    lovequest: {
+      name: "Love Quest",
+      initials: "LQ",
+      categories: "Game",
+      links: {},
+      info: "A stylized 3D puzzle-adventure with story-driven levels, character animation and collectible progression."
+    },
+    maqamat: {
+      name: "Maqamat Islands",
+      initials: "MI",
+      categories: "Game",
+      links: {},
+      info: "A heritage exploration and platforming adventure built around Arabic musical modes (maqamat)."
+    },
+    beanstalk: {
+      name: "BeanstalkWar — Art Revamp",
+      initials: "BW",
+      categories: "Game",
+      links: {},
+      info: "A strategy game rebuilt with a complete art revamp, reworked characters and refined combat."
+    },
+    crazychess: {
+      name: "Crazy Chess",
+      initials: "CC",
+      categories: "Game",
+      links: {},
+      info: "An unconventional, chaotic take on chess strategy where familiar rules are pushed to their limits."
+    },
+    digestive: {
+      name: "DigestiveQuest",
+      initials: "DQ",
+      categories: "Game · App",
+      links: {},
+      info: "An interactive educational science game and app that explores the human digestive system through play."
+    },
+    quran: {
+      name: "Rawdat Al Quran — روضة القرآن الكريم",
+      initials: "RQ",
+      categories: "Game · App",
+      links: {},
+      info: "An interactive Islamic educational game and app for children, designed for learning through play."
+    },
+    aigamestudio: {
+      name: "AI Game Studio",
+      initials: "AI",
+      categories: "App · Tool",
+      links: {},
+      info: "An agentic AI suite: specialized agents, reusable skills, QA gate evaluation and MCP bridges between Blender and Unity for automated game production.",
+      architecture: [
+        "10 specialized agents (producer, 3D artists, rigging, Unity integration, QA)",
+        "Reusable skills: Blender→Mixamo pipeline, stylized level builder, URP texture packing",
+        "Quality gates with automated batch QA inside Unity",
+        "MCP bridges to Blender and Unity, plus structured telemetry"
+      ]
+    },
+    batteries: {
+      name: "Batteries System — go-batterie-php",
+      initials: "BT",
+      categories: "App · Web",
+      links: {},
+      info: "A full-stack PHP management system for battery inventory, sales and analytics, with a JSON data layer and a protected admin panel.",
+      details: [
+        "Frontend: semantic HTML, responsive CSS, vanilla JavaScript",
+        "Backend: PHP API with authenticated admin routes",
+        "Data: JSON storage with atomic writes and locking",
+        "Security: secrets isolated in an ignored config.local.php"
+      ]
+    },
+    marwen: {
+      name: "Marwen Oueslati Photography",
+      initials: "MO",
+      categories: "Web · Media",
+      links: {},
+      info: "A full-stack PHP/JSON photography portfolio and admin platform with gallery and content management."
+    },
+    friends: {
+      name: "Friends of the Magical Tree",
+      initials: "FT",
+      categories: "Media",
+      links: {},
+      info: "A creative YouTube video series and storytelling channel with original animated content."
+    }
+  };
+
+  const PLATFORMS = {
+    webgl: {
+      label: "WebGL",
+      action: "Play in Browser",
+      desc: "Runs directly in your browser — no install required."
+    },
+    apk: {
+      label: "Android APK",
+      action: "Download APK",
+      desc: "Install the Android package on any compatible device."
+    },
+    windows: {
+      label: "Windows",
+      action: "Download for Windows",
+      desc: "Standalone Windows build (x64)."
+    },
+    web: {
+      label: "Web",
+      action: "Open Website",
+      desc: "Live web application."
+    },
+    youtube: {
+      label: "YouTube",
+      action: "Watch on YouTube",
+      desc: "Video series available on YouTube."
+    },
+    architecture: {
+      label: "Architecture",
+      action: "Explore Architecture",
+      desc: "How the system is designed under the hood."
+    },
+    demo: {
+      label: "Demo",
+      action: "Open Demo",
+      desc: "Interactive demonstration of the system."
+    },
+    details: {
+      label: "Details",
+      action: "View Details",
+      desc: "Technical breakdown of the project."
+    }
+  };
+
+  const GITHUB_PROFILE = "https://github.com/ghaithhg-prog";
+
+  /* --------------------------------------------------------------- helpers */
+
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ------------------------------------------------------------- filtering */
+
+  const grid = $("#projects-grid");
+  const cards = $$(".project-card", grid);
+  const filters = $$(".filter");
+  const emptyState = $("#projects-empty");
+
+  function matches(card, filter) {
+    if (filter === "all") return true;
+    const categories = (card.dataset.categories || "").split(/\s+/).filter(Boolean);
+    return categories.includes(filter);
+  }
+
+  function applyFilter(filter) {
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const show = matches(card, filter);
+      if (show) visible++;
+
+      if (show) {
+        card.classList.remove("is-hidden");
+        card.removeAttribute("aria-hidden");
+        // retrigger a subtle entrance
+        card.style.animation = "none";
+        void card.offsetWidth;
+        card.style.animation = "";
+      } else {
+        card.classList.add("is-hidden");
+        card.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    if (emptyState) emptyState.hidden = visible !== 0;
+
+    filters.forEach((btn) => {
+      const active = btn.dataset.filter === filter;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  filters.forEach((btn) => {
+    btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+  });
+
+  /* ----------------------------------------------------------------- modal */
+
+  const modal = $("#platform-modal");
+  const modalCard = $(".modal-card", modal);
+  const modalIcon = $("#modal-icon");
+  const modalStatus = $("#modal-status");
+  const modalTitle = $("#modal-title");
+  const modalDesc = $("#modal-desc");
+  const modalMeta = $("#modal-meta");
+  const modalActions = $("#modal-actions");
+
+  let lastFocused = null;
+
+  function openModal(card, platformKey) {
+    const id = card.dataset.project;
+    const project = PROJECTS[id];
+    const platform = PLATFORMS[platformKey];
+    if (!project || !platform) return;
+
+    lastFocused = document.activeElement;
+
+    // clear any previously injected info list
+    const oldList = $(".modal-list", modal);
+    if (oldList) oldList.remove();
+
+    modalIcon.textContent = project.initials;
+    modalTitle.textContent = `${project.name} — ${platform.label}`;
+
+    const hasInfoList = (platformKey === "architecture" && project.architecture) ||
+                        (platformKey === "details" && project.details);
+    const infoList = platformKey === "architecture" ? project.architecture
+                   : platformKey === "details" ? project.details
+                   : null;
+
+    modalDesc.textContent = hasInfoList ? platform.desc : project.info;
+
+    // meta chips
+    modalMeta.innerHTML = "";
+    const chips = [project.categories, platform.label];
+    chips.forEach((text) => {
+      const span = document.createElement("span");
+      span.textContent = text;
+      modalMeta.appendChild(span);
+    });
+
+    // actions
+    modalActions.innerHTML = "";
+    const url = project.links ? project.links[platformKey] : null;
+
+    if (hasInfoList) {
+      // informational modal: list the technical points
+      modalStatus.textContent = "Overview";
+      modalStatus.classList.add("is-live");
+      modalDesc.textContent = platform.desc;
+
+      const list = document.createElement("ul");
+      list.className = "modal-list";
+      infoList.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      });
+      modalDesc.insertAdjacentElement("afterend", list);
+    } else if (url) {
+      modalStatus.textContent = "Available";
+      modalStatus.classList.add("is-live");
+
+      const primary = document.createElement("a");
+      primary.className = "btn btn-primary";
+      primary.href = url;
+      primary.target = "_blank";
+      primary.rel = "noopener";
+      primary.textContent = platform.action;
+      modalActions.appendChild(primary);
+    } else {
+      modalStatus.textContent = "In development";
+      modalStatus.classList.remove("is-live");
+
+      const soon = document.createElement("button");
+      soon.className = "btn btn-primary";
+      soon.setAttribute("aria-disabled", "true");
+      soon.textContent = "Build coming soon";
+      modalActions.appendChild(soon);
+    }
+
+    const gh = document.createElement("a");
+    gh.className = "btn btn-ghost";
+    gh.href = GITHUB_PROFILE;
+    gh.target = "_blank";
+    gh.rel = "noopener";
+    gh.textContent = "Follow on GitHub";
+    modalActions.appendChild(gh);
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    modalCard.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    // remove dynamically injected info list
+    const injected = $(".modal-list", modal);
+    if (injected) injected.remove();
+    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+  }
+
+  grid.addEventListener("click", (event) => {
+    const chip = event.target.closest(".chip");
+    if (!chip) return;
+    const card = chip.closest(".project-card");
+    if (card) openModal(card, chip.dataset.platform);
+  });
+
+  modal.addEventListener("click", (event) => {
+    if (event.target.hasAttribute("data-close")) closeModal();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+  });
+
+  /* --------------------------------------------------------- header + nav */
+
+  const header = $("#site-header");
+  const nav = $("#primary-nav");
+  const navToggle = $("#nav-toggle");
+  const navLinks = $$(".nav-link");
+  const sections = $$("main section[id]");
+
+  function onScrollHeader() {
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
+  }
+
+  navToggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // scroll-spy
+  if ("IntersectionObserver" in window) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          navLinks.forEach((link) => {
+            link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+          });
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+    sections.forEach((section) => spy.observe(section));
+  }
+
+  /* ------------------------------------------------------------ reveal */
+
+  const revealEls = $$(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const io = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* --------------------------------------------------------- back to top */
+
+  const toTop = $("#to-top");
+
+  function onScrollTop() {
+    toTop.classList.toggle("is-visible", window.scrollY > 520);
+  }
+
+  toTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      onScrollHeader();
+      onScrollTop();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  onScrollHeader();
+  onScrollTop();
+
+  /* ------------------------------------------------------------ pointer glow */
+
+  if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+    $$(".service-card").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  /* -------------------------------------------------------------- particles */
+
+  const canvas = $("#particles");
+  if (canvas && !reduceMotion) {
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let dots = [];
+    let raf = 0;
+
+    const COLORS = ["0, 240, 255", "139, 92, 246", "125, 211, 252"];
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.min(70, Math.round((width * height) / 22000));
+      dots = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+        r: Math.random() * 1.6 + 0.5,
+        c: COLORS[Math.floor(Math.random() * COLORS.length)]
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        d.x += d.vx;
+        d.y += d.vy;
+
+        if (d.x < -20) d.x = width + 20;
+        if (d.x > width + 20) d.x = -20;
+        if (d.y < -20) d.y = height + 20;
+        if (d.y > height + 20) d.y = -20;
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${d.c}, 0.55)`;
+        ctx.fill();
+
+        for (let j = i + 1; j < dots.length; j++) {
+          const o = dots[j];
+          const dx = d.x - o.x;
+          const dy = d.y - o.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(o.x, o.y);
+            ctx.strokeStyle = `rgba(${d.c}, ${0.12 * (1 - dist / 130)})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+
+      raf = requestAnimationFrame(draw);
+    }
+
+    resize();
+    draw();
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 180);
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+      } else {
+        cancelAnimationFrame(raf);
+        draw();
+      }
+    });
+  }
+})();
