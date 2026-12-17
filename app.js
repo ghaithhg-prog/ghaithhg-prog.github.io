@@ -49,7 +49,11 @@
       name: "Crazy Chess",
       initials: "CC",
       categories: "Game",
-      links: { webgl: "play/crazy-chess/index.html" },
+      links: {
+        webgl: "play/crazy-chess/index.html",
+        apk: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/crazy-chess-v1/crazy.chess.android.apk",
+        windows: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/crazy-chess-v1/CrazyChess-Windows.zip"
+      },
       info: "An unconventional, chaotic take on chess strategy where familiar rules are pushed to their limits."
     },
     digestive: {
@@ -203,6 +207,14 @@
 
   filters.forEach((btn) => {
     btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+  });
+
+  // Quick filters in the top navigation: the anchor href (#projects) handles
+  // the smooth scroll, this only activates the matching filter tab.
+  $$("[data-quick-filter]").forEach((link) => {
+    link.addEventListener("click", () => {
+      applyFilter(link.dataset.quickFilter);
+    });
   });
 
   /* ----------------------------------------------------------------- modal */
@@ -362,6 +374,9 @@
           if (!entry.isIntersecting) return;
           const id = entry.target.id;
           navLinks.forEach((link) => {
+            // Quick-filter shortcuts share #projects as their href, so they
+            // must not be treated as scroll-spy targets.
+            if (link.dataset.quickFilter) return;
             link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
           });
         });

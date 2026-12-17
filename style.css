@@ -238,6 +238,22 @@ p { margin: 0; }
 .nav-link.is-active::after { width: 22px; }
 .nav-link.is-active { color: #fff; }
 
+/* quick project filters (Games / Software / Web) */
+.nav-divider {
+  width: 1px;
+  height: 18px;
+  margin: 0 6px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+.nav-quick {
+  font-size: 0.84rem;
+  padding: 8px 12px;
+  color: var(--text-dim);
+}
+.nav-quick:hover { color: var(--cyan); background: rgba(0, 240, 255, 0.06); }
+.nav-quick:hover::after { width: 14px; }
+
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -1030,6 +1046,8 @@ p { margin: 0; }
   }
   .nav.is-open { transform: translateY(0); opacity: 1; visibility: visible; }
   .nav-link { padding: 12px 14px; border-radius: 10px; }
+  .nav-divider { display: none; }
+  .nav-quick { font-size: 0.92rem; padding: 12px 14px; }
   .nav-toggle { display: flex; }
 
   .hero { min-height: auto; padding: 60px 0 90px; }
