@@ -21,7 +21,11 @@
       name: "MASAR",
       initials: "M",
       categories: "Game",
-      links: {},
+      links: {
+        webgl: "play/masar/index.html",
+        apk: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/masar-v1/MASAR.apk",
+        windows: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/masar-v1/MASAR.windows.zip"
+      },
       info: "An open-world historical adventure exploring heritage-inspired landscapes, traversal and discovery."
     },
     lovequest: {
