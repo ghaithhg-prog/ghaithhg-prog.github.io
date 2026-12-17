@@ -1,0 +1,196 @@
+{
+    "settings": {
+        "phoneDisplay": "25 909 708",
+        "phoneIntl": "+216 25 909 708",
+        "whatsappNumber": "21625909708",
+        "email": "contact@marwenoueslati.tn",
+        "facebookUrl": "https://www.facebook.com/search/top?q=Marwen%20Oueslati%20Photographe",
+        "instagramUrl": "https://www.instagram.com/explore/tags/marwenoueslatiphotographe/",
+        "locationShort": "Sidi Hssin - Tunis",
+        "locationFull": "Sidi Hssin, Tunis — Déplacement dans toute la Tunisie",
+        "mobilityBanner": "Basé à Sidi Hssin (Tunis) — Disponible et mobile sur toute la Tunisie pour vos événements et tournages.",
+        "heroTagline": "PHOTOGRAPHIE • CINÉMA • PRODUCTION MÉDIA",
+        "heroHeadline": "Vos plus beaux moments & projets...",
+        "heroHeadlineAccent": "Notre passion",
+        "heroSubtitle": "Immortalisez vos instants les plus précieux — Mariages, Entreprises, Associations & Productions TV partout en Tunisie.",
+        "aboutTitle": "L'œil du conteur,\nla précision du réalisateur",
+        "aboutBio": "Passionné par l'image sous toutes ses formes, Marwen Oueslati conjugue l'émotion pure du reportage de mariage à l'exigence technique de la production audiovisuelle professionnelle.\n\nQu'il s'agisse de capter un regard complice lors d'une cérémonie intime, de sublimer l'image de marque d'une entreprise, de documenter l'impact d'une association ou d'assurer une captation pour les chaînes de télévision, chaque projet bénéficie d'une direction artistique soignée et d'un étalonnage cinématographique sur mesure.\n\nAttaché à la culture visuelle et à la lumière naturelle de la Tunisie, il intervient depuis Sidi Hssin (Tunis) sur l'ensemble du territoire tunisien avec un équipement complet : boîtiers plein format, optique cinéma, drone stabilisé et studio mobile."
+    },
+    "heroSlides": [
+        {
+            "src": "assets/images/portfolio/hero-double-exposure.jpg",
+            "alt": "Double exposition artistique noir et blanc marié et mariée par Marwen Oueslati"
+        },
+        {
+            "src": "assets/images/portfolio/wedding-bride-tiara.jpg",
+            "alt": "Portrait de mariée en robe blanche par Marwen Oueslati"
+        },
+        {
+            "src": "assets/images/about/marwen-nikon-fm2.jpg",
+            "alt": "Marwen Oueslati avec appareil photo argentique Nikon FM2"
+        }
+    ],
+    "aboutPortraits": [
+        {
+            "src": "assets/images/about/marwen-nikon-fm2.jpg",
+            "alt": "Marwen Oueslati avec son appareil photo Nikon FM2"
+        },
+        {
+            "src": "assets/images/about/marwen-vest-bowtie.jpg",
+            "alt": "Marwen Oueslati en costume et nœud papillon"
+        },
+        {
+            "src": "assets/images/about/marwen-mirror-reflection.jpg",
+            "alt": "Reflet dans miroir doré avec appareil Nikon"
+        },
+        {
+            "src": "assets/images/about/marwen-portrait-closeup.jpg",
+            "alt": "Portrait rapproché de Marwen Oueslati"
+        }
+    ],
+    "media": [
+        {
+            "id": "img-hero-double-exposure",
+            "type": "image",
+            "src": "assets/images/portfolio/hero-double-exposure.jpg",
+            "title": "Union Intemporelle — Double Exposition",
+            "categories": [
+                "mariages",
+                "portraits"
+            ],
+            "categoryLabel": "Mariages & Fêtes • Portraits & Artistique",
+            "featured": true,
+            "project": "Collection Mariage Signature",
+            "createdAt": "2026-12-06T05:00:00+01:00"
+        },
+        {
+            "id": "img-wedding-bride-tiara",
+            "type": "image",
+            "src": "assets/images/portfolio/wedding-bride-tiara.jpg",
+            "title": "Élégance Nuptiale — Portrait de la Mariée",
+            "categories": [
+                "mariages"
+            ],
+            "categoryLabel": "Mariages & Fêtes",
+            "featured": false,
+            "project": "Cérémonie Tunis",
+            "createdAt": "2026-12-06T05:00:00+01:00"
+        },
+        {
+            "id": "img-promo-affiche",
+            "type": "image",
+            "src": "assets/images/portfolio/promo-affiche-officielle.jpg",
+            "title": "Collection Cérémonies & Traditions Tunisiennes",
+            "categories": [
+                "mariages",
+                "associations"
+            ],
+            "categoryLabel": "Mariages & Fêtes • Associations & Événements",
+            "featured": false,
+            "project": "Affiche Officielle",
+            "createdAt": "2026-12-06T05:00:00+01:00"
+        },
+        {
+            "id": "img-vest-bowtie",
+            "type": "image",
+            "src": "assets/images/about/marwen-vest-bowtie.jpg",
+            "title": "Style & Distinction — Préparatifs et Corporate",
+            "categories": [
+                "corporate",
+                "portraits"
+            ],
+            "categoryLabel": "Entreprises & Corporate • Portraits & Artistique",
+            "featured": false,
+            "project": "Gala & Corporate",
+            "createdAt": "2026-12-06T05:00:00+01:00"
+        },
+        {
+            "id": "img-nikon-fm2",
+            "type": "image",
+            "src": "assets/images/about/marwen-nikon-fm2.jpg",
+            "title": "Regard Argentique — Reportage & Coulisses",
+            "categories": [
+                "tv",
+                "portraits",
+                "associations"
+            ],
+            "categoryLabel": "TV & Médias • Portraits & Artistique • Associations & Événements",
+            "featured": false,
+            "project": "Backstage & Médias",
+            "createdAt": "2026-12-06T05:00:00+01:00"
+        },
+        {
+            "id": "img-mirror-reflection",
+            "type": "image",
+            "src": "assets/images/about/marwen-mirror-reflection.jpg",
+            "title": "Reflet Doré — Mise en Scène Architecturale",
+            "categories": [
+                "portraits",
+                "corporate",
+                "associations"
+            ],
+            "categoryLabel": "Portraits & Artistique • Entreprises & Corporate • Associations & Événements",
+            "featured": false,
+            "project": "",
+            "createdAt": "2026-12-06T05:00:00+01:00"
+        },
+        {
+            "id": "img-portrait-closeup",
+            "type": "image",
+            "src": "assets/images/about/marwen-portrait-closeup.jpg",
+            "title": "Clair-Obscur — Portrait Studio",
+            "categories": [
+                "portraits",
+                "tv"
+            ],
+            "categoryLabel": "Portraits & Artistique • TV & Médias",
+            "featured": false,
+            "project": "Studio Portrait",
+            "createdAt": "2026-12-06T05:00:00+01:00"
+        },
+        {
+            "id": "vid-film-1",
+            "type": "video",
+            "src": "assets/videos/film-1.mp4",
+            "title": "Teaser & Aftermovie Cinématique",
+            "categories": [
+                "mariages"
+            ],
+            "categoryLabel": "Mariages & Fêtes",
+            "badge": "Aftermovie",
+            "featured": true,
+            "project": "Mariage Cinématique",
+            "createdAt": "2026-12-06T05:00:00+01:00"
+        },
+        {
+            "id": "vid-film-2",
+            "type": "video",
+            "src": "assets/videos/film-2.mp4",
+            "title": "Reportage Corporate & TV",
+            "categories": [
+                "corporate",
+                "tv"
+            ],
+            "categoryLabel": "Entreprises & Corporate • TV & Médias",
+            "badge": "Reportage TV",
+            "featured": false,
+            "project": "Production Broadcast",
+            "createdAt": "2026-12-06T05:00:00+01:00"
+        },
+        {
+            "id": "vid-film-3",
+            "type": "video",
+            "src": "assets/videos/film-3.mp4",
+            "title": "Réalisation Visuelle & Drone",
+            "categories": [
+                "tv",
+                "associations"
+            ],
+            "categoryLabel": "TV & Médias • Associations & Événements",
+            "badge": "Cinéma & Drone",
+            "featured": false,
+            "project": "Prises de vue Aériennes",
+            "createdAt": "2026-12-06T05:00:00+01:00"
+        }
+    ]
+}

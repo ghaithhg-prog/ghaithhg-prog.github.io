@@ -87,8 +87,8 @@
       name: "Batteries System — go-batterie-php",
       initials: "BT",
       categories: "App · Web",
-      links: {},
-      info: "A full-stack PHP management system for battery inventory, sales and analytics, with a JSON data layer and a protected admin panel.",
+      links: { web: "demos/go-batterie/index.html" },
+      info: "A web platform for mobile battery sales with a car-delivery service: branded battery catalog, vehicle search, cart and WhatsApp ordering, backed by a PHP API and a protected admin panel.",
       details: [
         "Frontend: semantic HTML, responsive CSS, vanilla JavaScript",
         "Backend: PHP API with authenticated admin routes",
@@ -100,15 +100,15 @@
       name: "Marwen Oueslati Photography",
       initials: "MO",
       categories: "Web · Media",
-      links: {},
-      info: "A full-stack PHP/JSON photography portfolio and admin platform with gallery and content management."
+      links: { web: "demos/marwen-photography/index.html" },
+      info: "A promotional photography portfolio and booking showcase for a photographer: hero slideshow, photo and video galleries, and an inquiry form — backed by a PHP/JSON backend with an admin panel."
     },
     friends: {
-      name: "Friends of the Magical Tree",
+      name: "Friends of the Magical Tree (GEO Animation World)",
       initials: "FT",
       categories: "Media",
-      links: {},
-      info: "A creative YouTube video series and storytelling channel with original animated content."
+      links: { youtube: "https://www.youtube.com/@GEO_ANIMATION_WORLD" },
+      info: "GEO Animation World — a creative YouTube channel with original animated stories and the Friends of the Magical Tree series."
     }
   };
 

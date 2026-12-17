@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Marwen Oueslati — Photographe & Production Média
+   Custom Editorial Styles & Micro-Interactions
+   ========================================================================== */
+
+:root {
+  --ivory: #FAF8F5;
+  --white: #FFFFFF;
+  --charcoal: #18181B;
+  --gold: #9A7B4F;
+  --gold-light: #B6986C;
+  --gold-dark: #7D623C;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--charcoal);
+  background-color: var(--white);
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-sans-clean {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: #D4CEC3;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* Preloader */
+#preloader {
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
+}
+#preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes pulseSubtle {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+.preloader-logo-anim {
+  animation: pulseSubtle 2s ease-in-out infinite;
+}
+
+/* Sticky Header Glass Effect */
+#site-header {
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+}
+#site-header.scrolled {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 30px rgba(24, 24, 27, 0.06);
+}
+
+/* Nav link underline animation */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1.5px;
+  background-color: var(--gold);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Hero subtle ken burns & slide transitions */
+@keyframes kenBurns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.045); }
+}
+.hero-slide-active img {
+  animation: kenBurns 16s ease-out alternate infinite;
+}
+
+/* Scroll reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Portfolio Masonry / Grid */
+.portfolio-item {
+  transition: opacity 0.38s ease, transform 0.38s ease;
+}
+.portfolio-item.is-hidden-filter {
+  display: none;
+}
+
+/* Lightbox & Video Theater Modals */
+.modal-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Gold selection highlight */
+::selection {
+  background-color: rgba(154, 123, 79, 0.22);
+  color: var(--charcoal);
+}

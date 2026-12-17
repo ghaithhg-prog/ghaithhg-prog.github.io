@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marwen Oueslati — Photographe, Cinéma & Production Média | Tunisie</title>
+  <meta name="description" content="Marwen Oueslati Photographe : reportages de mariage, événements d'entreprise, associations, productions TV et prises de vue drone partout en Tunisie. Basé à Sidi Hssin, Tunis." />
+  <meta name="theme-color" content="#18181B" />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            charcoal: '#18181B',
+            gold: {
+              DEFAULT: '#9A7B4F',
+              light: '#B6986C',
+              dark: '#7D623C',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-white text-charcoal antialiased selection:bg-gold/20 selection:text-charcoal">
+
+  <!-- =====================================================================
+       SVG LOGO TEMPLATE DEFINITION (Reusable MO Camera-Lens Monogram)
+       ===================================================================== -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <symbol id="mo-monogram-mark" viewBox="0 0 220 132">
+      <!-- Minimalist Camera Outline Top -->
+      <g fill="none" stroke="#9A7B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Shutter button left-top -->
+        <path d="M58 29 L58 25 L69 25 L69 29" />
+        <!-- Camera top silhouette: left shoulder -> prism hump -> right shoulder -->
+        <path d="M40 46 L40 36 C40 31.5 43.5 29 48 29 L78 29 L88 15 C90 12.5 92.5 11.5 96 11.5 L124 11.5 C127.5 11.5 130 12.5 132 15 L142 29 L172 29 C176.5 29 180 31.5 180 36 L180 46" />
+      </g>
+
+      <!-- Classic High-Contrast Serif 'M' -->
+      <path fill="currentColor" d="
+        M34 118 L34 115.5 C40 115 43 113 43 107 L43 57 C43 51 40 49 34 48.5 L34 46
+        L56 46 L76 96 L96 46 L116 46 L116 48.5 C110 49 107 51 107 57 L107 107
+        C107 113 110 115 116 115.5 L116 118 L90 118 L90 115.5 C96 115 98.5 113 98.5 107
+        L98.5 60 L75.5 117 L72 117 L49.5 60 L49.5 107 C49.5 113 52 115 58 115.5 L58 118 Z" />
+
+      <!-- Camera Aperture Lens 'O' in Antique Gold -->
+      <g transform="translate(150, 82)">
+        <!-- Outer O ring -->
+        <circle cx="0" cy="0" r="34" fill="none" stroke="#9A7B4F" stroke-width="5.5" />
+        <circle cx="0" cy="0" r="27.5" fill="none" stroke="#9A7B4F" stroke-width="1.2" opacity="0.65" />
+        <!-- 6-Blade Iris Aperture Diaphragm -->
+        <g fill="#9A7B4F">
+          <path d="M-2,-25 A25,25 0 0,1 18,-17 L5,-6 L-9,-14 Z" />
+          <path d="M20,-14 A25,25 0 0,1 25,6 L9,6 L8,-10 Z" />
+          <path d="M23,9 A25,25 0 0,1 7,24 L0,10 L13,1 Z" />
+          <path d="M3,25 A25,25 0 0,1 -18,17 L-5,6 L9,14 Z" />
+          <path d="M-20,14 A25,25 0 0,1 -25,-6 L-9,-6 L-8,10 Z" />
+          <path d="M-23,-9 A25,25 0 0,1 -6,-24 L1,-10 L-13,-1 Z" />
+        </g>
+        <!-- Crisp inner hexagonal aperture ring -->
+        <circle cx="0" cy="0" r="10.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.15" />
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- =====================================================================
+       PRELOADER
+       ===================================================================== -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-ivory flex flex-col items-center justify-center">
+    <div class="preloader-logo-anim flex flex-col items-center text-charcoal">
+      <svg class="w-32 h-20 text-charcoal" aria-hidden="true">
+        <use href="#mo-monogram-mark"></use>
+      </svg>
+      <div class="mt-2 text-center">
+        <p class="font-serif text-xl sm:text-2xl tracking-[0.22em] font-semibold uppercase text-charcoal">
+          Marwen Oueslati
+        </p>
+        <div class="flex items-center justify-center gap-3 mt-1">
+          <span class="h-px w-8 bg-gold/60"></span>
+          <span class="text-[10px] tracking-[0.42em] uppercase text-gold font-medium">Photographe</span>
+          <span class="h-px w-8 bg-gold/60"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. CLEAN STICKY HEADER
+       ===================================================================== -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-md border-b border-charcoal/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Left: Custom SVG MO - Marwen Oueslati Logo -->
+        <a href="#accueil" class="flex items-center gap-3 group shrink-0" aria-label="Marwen Oueslati - Accueil">
+          <svg class="w-14 h-9 text-charcoal transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
+            <use href="#mo-monogram-mark"></use>
+          </svg>
+          <div class="leading-tight">
+            <span class="block font-serif text-base sm:text-lg tracking-[0.14em] font-semibold uppercase text-charcoal">
+              Marwen Oueslati
+            </span>
+            <span class="block text-[9px] tracking-[0.34em] uppercase text-gold font-medium">
+              Photographe
+            </span>
+          </div>
+        </a>
+
+        <!-- Center: Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium tracking-wide text-charcoal/80" aria-label="Navigation principale">
+          <a href="#accueil" class="nav-link hover:text-charcoal transition-colors">Accueil</a>
+          <a href="#portfolio" class="nav-link hover:text-charcoal transition-colors">Portfolio</a>
+          <a href="#videos" class="nav-link hover:text-charcoal transition-colors">Vidéos &amp; TV</a>
+          <a href="#services" class="nav-link hover:text-charcoal transition-colors">Services</a>
+          <a href="#apropos" class="nav-link hover:text-charcoal transition-colors">À Propos</a>
+          <a href="#contact" class="nav-link hover:text-charcoal transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right: Phone Badge + Primary CTA -->
+        <div class="hidden md:flex items-center gap-3 shrink-0">
+          <a href="tel:+21625909708" data-phone-link class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-charcoal/15 text-xs font-semibold tracking-wide text-charcoal hover:border-gold hover:text-gold transition-colors">
+            <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span data-setting="phoneDisplay">25 909 708</span>
+          </a>
+          <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 bg-charcoal text-white text-xs font-semibold tracking-wider uppercase rounded-full hover:bg-gold transition-colors duration-300 shadow-sm">
+            Demander un devis / Réserver
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-charcoal hover:bg-ivory transition-colors" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-charcoal/10 px-6 py-6 space-y-4 shadow-lg">
+      <nav class="flex flex-col space-y-3 text-sm font-medium text-charcoal">
+        <a href="#accueil" class="mobile-nav-link py-1.5 hover:text-gold transition-colors">Accueil</a>
+        <a href="#portfolio" class="mobile-nav-link py-1.5 hover:text-gold transition-colors">Portfolio</a>
+        <a href="#videos" class="mobile-nav-link py-1.5 hover:text-gold transition-colors">Vidéos &amp; TV</a>
+        <a href="#services" class="mobile-nav-link py-1.5 hover:text-gold transition-colors">Services</a>
+        <a href="#apropos" class="mobile-nav-link py-1.5 hover:text-gold transition-colors">À Propos</a>
+        <a href="#contact" class="mobile-nav-link py-1.5 hover:text-gold transition-colors">Contact</a>
+      </nav>
+      <div class="pt-4 border-t border-charcoal/10 flex flex-col gap-3">
+        <a href="tel:+21625909708" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-charcoal/20 text-xs font-semibold text-charcoal">
+          <span>Appeler le 25 909 708</span>
+        </a>
+        <a href="#contact" class="mobile-nav-link inline-flex items-center justify-center px-5 py-3 bg-charcoal text-white text-xs font-semibold tracking-wider uppercase rounded-full">
+          Demander un devis / Réserver
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         2. EDITORIAL HERO SECTION
+         =================================================================== -->
+    <section id="accueil" class="relative min-h-[92vh] pt-20 flex items-center overflow-hidden bg-charcoal">
+      <!-- Hero Background Slides -->
+      <div id="hero-slides-container" class="absolute inset-0 z-0">
+        <!-- Slide 1: Signature B&W Double-Exposure Bride & Groom -->
+        <div class="hero-slide hero-slide-active absolute inset-0 transition-opacity duration-1000 opacity-100" data-slide="0">
+          <img
+            src="assets/images/portfolio/hero-double-exposure.jpg"
+            alt="Double exposition artistique noir et blanc marié et mariée par Marwen Oueslati"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+        <!-- Slide 2: Bride Portrait -->
+        <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" data-slide="1">
+          <img
+            src="assets/images/portfolio/wedding-bride-tiara.jpg"
+            alt="Portrait de mariée en robe blanche par Marwen Oueslati"
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+        <!-- Slide 3: Photographer with Nikon FM2 -->
+        <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" data-slide="2">
+          <img
+            src="assets/images/about/marwen-nikon-fm2.jpg"
+            alt="Marwen Oueslati avec appareil photo argentique Nikon FM2"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+
+        <!-- Editorial Scrim for crisp contrast -->
+        <div class="hero-scrim absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/65 to-charcoal/25"></div>
+        <div class="hero-scrim absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-charcoal/30"></div>
+      </div>
+
+      <!-- Typographic Overlay -->
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+        <div class="max-w-2xl">
+          <p class="inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-gold-light mb-5">
+            <span class="w-8 h-px bg-gold-light"></span>
+            <span data-setting="heroTagline">PHOTOGRAPHIE &bull; CINÉMA &bull; PRODUCTION MÉDIA</span>
+          </p>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-medium text-white leading-[1.08] tracking-tight mb-6">
+            <span data-setting="heroHeadline">Vos plus beaux moments &amp; projets...</span>
+            <span data-setting="heroHeadlineAccent" class="block italic text-gold-light font-normal mt-1">Notre passion</span>
+          </h1>
+
+          <p data-setting="heroSubtitle" class="text-base sm:text-lg text-white/85 font-light leading-relaxed max-w-xl mb-9">
+            Immortalisez vos instants les plus précieux — Mariages, Entreprises, Associations &amp; Productions TV partout en Tunisie.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#portfolio" class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-gold hover:bg-gold-light text-white text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-full transition-all duration-300 shadow-lg shadow-charcoal/30">
+              <span>Découvrir le Portfolio</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="tel:+21625909708" data-phone-link class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-full transition-all duration-300">
+              <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Appeler le <span data-setting="phoneDisplay">25 909 708</span></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Subtle Slide Switcher -->
+        <div id="hero-dots-container" class="mt-14 flex items-center gap-3">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-white/60 mr-2">Aperçu</span>
+          <button type="button" class="hero-dot w-8 h-1 rounded-full bg-gold transition-all" data-target="0" aria-label="Diapositive 1 : Double exposition"></button>
+          <button type="button" class="hero-dot w-4 h-1 rounded-full bg-white/35 hover:bg-white/60 transition-all" data-target="1" aria-label="Diapositive 2 : Mariage"></button>
+          <button type="button" class="hero-dot w-4 h-1 rounded-full bg-white/35 hover:bg-white/60 transition-all" data-target="2" aria-label="Diapositive 3 : Nikon FM2"></button>
+        </div>
+
+        <!-- Scalable Pagination ("Charger plus" for large galleries) -->
+        <div id="portfolio-load-more-wrap" class="mt-12 text-center hidden">
+          <button id="portfolio-load-more-btn" type="button" class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-charcoal/20 bg-ivory hover:bg-charcoal hover:text-white text-xs font-semibold tracking-wider uppercase text-charcoal transition-all duration-300">
+            <span>Charger plus</span>
+            <span id="portfolio-remaining-badge" class="text-[11px] opacity-70"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. STRUCTURED MULTI-SECTOR PORTFOLIO GALLERY + LIGHTBOX
+         =================================================================== -->
+    <section id="portfolio" class="py-24 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-[11px] font-semibold tracking-[0.28em] uppercase text-gold mb-3">Galerie Sélectionnée</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal tracking-tight">Portfolio &amp; Réalisations</h2>
+          <p class="mt-4 text-sm sm:text-base text-charcoal/70 leading-relaxed">
+            Une approche éditoriale alliant sensibilité artistique et rigueur technique pour chaque événement, portrait et production audiovisuelle.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12 reveal" role="tablist" aria-label="Filtrer le portfolio par catégorie">
+          <button type="button" class="filter-btn active px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 bg-charcoal text-white" data-filter="all">
+            Tout
+          </button>
+          <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 bg-ivory text-charcoal/75 hover:text-charcoal border border-charcoal/10" data-filter="mariages">
+            Mariages &amp; Fêtes
+          </button>
+          <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 bg-ivory text-charcoal/75 hover:text-charcoal border border-charcoal/10" data-filter="corporate">
+            Entreprises &amp; Corporate
+          </button>
+          <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 bg-ivory text-charcoal/75 hover:text-charcoal border border-charcoal/10" data-filter="associations">
+            Associations &amp; Événements
+          </button>
+          <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 bg-ivory text-charcoal/75 hover:text-charcoal border border-charcoal/10" data-filter="tv">
+            TV &amp; Médias
+          </button>
+          <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 bg-ivory text-charcoal/75 hover:text-charcoal border border-charcoal/10" data-filter="portraits">
+            Portraits &amp; Artistique
+          </button>
+        </div>
+
+        <!-- Masonry / Responsive Gallery Grid (Populated dynamically from site-data.json) -->
+        <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Item 1: Double Exposure (Hero signature) -->
+          <article class="portfolio-item group relative overflow-hidden rounded-xl bg-ivory cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 reveal" data-categories="mariages portraits" data-title="Union Intemporelle — Double Exposition" data-category-label="Mariages &amp; Artistique" data-src="assets/images/portfolio/hero-double-exposure.jpg">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="assets/images/portfolio/hero-double-exposure.jpg" alt="Double exposition noir et blanc marié et mariée" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div class="p-5 flex items-center justify-between border-t border-charcoal/5">
+              <div>
+                <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-gold">Mariages &amp; Artistique</span>
+                <h3 class="font-serif text-xl font-medium text-charcoal mt-0.5">Union Intemporelle</h3>
+              </div>
+              <span class="w-9 h-9 rounded-full border border-charcoal/15 flex items-center justify-center text-charcoal/70 group-hover:bg-gold group-hover:border-gold group-hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" /></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- Item 2: Bride Tiara -->
+          <article class="portfolio-item group relative overflow-hidden rounded-xl bg-ivory cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 reveal" data-categories="mariages" data-title="Élégance Nuptiale — Portrait de la Mariée" data-category-label="Mariages &amp; Fêtes" data-src="assets/images/portfolio/wedding-bride-tiara.jpg">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="assets/images/portfolio/wedding-bride-tiara.jpg" alt="Portrait de mariée en robe blanche avec diadème" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div class="p-5 flex items-center justify-between border-t border-charcoal/5">
+              <div>
+                <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-gold">Mariages &amp; Fêtes</span>
+                <h3 class="font-serif text-xl font-medium text-charcoal mt-0.5">Élégance Nuptiale</h3>
+              </div>
+              <span class="w-9 h-9 rounded-full border border-charcoal/15 flex items-center justify-center text-charcoal/70 group-hover:bg-gold group-hover:border-gold group-hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" /></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- Item 3: Affiche Officielle -->
+          <article class="portfolio-item group relative overflow-hidden rounded-xl bg-ivory cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 reveal" data-categories="mariages associations" data-title="Collection Cérémonies &amp; Traditions Tunisiennes" data-category-label="Mariages &amp; Événements" data-src="assets/images/portfolio/promo-affiche-officielle.jpg">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="assets/images/portfolio/promo-affiche-officielle.jpg" alt="Affiche officielle Marwen Oueslati Photographe" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div class="p-5 flex items-center justify-between border-t border-charcoal/5">
+              <div>
+                <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-gold">Mariages &amp; Événements</span>
+                <h3 class="font-serif text-xl font-medium text-charcoal mt-0.5">Cérémonies &amp; Traditions</h3>
+              </div>
+              <span class="w-9 h-9 rounded-full border border-charcoal/15 flex items-center justify-center text-charcoal/70 group-hover:bg-gold group-hover:border-gold group-hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" /></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- Item 4: Vest & Bow Tie -->
+          <article class="portfolio-item group relative overflow-hidden rounded-xl bg-ivory cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 reveal" data-categories="corporate portraits" data-title="Style &amp; Distinction — Préparatifs et Corporate" data-category-label="Entreprises &amp; Portraits" data-src="assets/images/about/marwen-vest-bowtie.jpg">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="assets/images/about/marwen-vest-bowtie.jpg" alt="Portrait habillé en gilet et nœud papillon" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div class="p-5 flex items-center justify-between border-t border-charcoal/5">
+              <div>
+                <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-gold">Entreprises &amp; Portraits</span>
+                <h3 class="font-serif text-xl font-medium text-charcoal mt-0.5">Style &amp; Distinction</h3>
+              </div>
+              <span class="w-9 h-9 rounded-full border border-charcoal/15 flex items-center justify-center text-charcoal/70 group-hover:bg-gold group-hover:border-gold group-hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" /></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- Item 5: Nikon FM2 Nocturne -->
+          <article class="portfolio-item group relative overflow-hidden rounded-xl bg-ivory cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 reveal" data-categories="tv portraits associations" data-title="Regard Argentique — Reportage &amp; Coulisses" data-category-label="TV, Médias &amp; Artistique" data-src="assets/images/about/marwen-nikon-fm2.jpg">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="assets/images/about/marwen-nikon-fm2.jpg" alt="Photographe avec Nikon FM2 en lumière nocturne" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div class="p-5 flex items-center justify-between border-t border-charcoal/5">
+              <div>
+                <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-gold">TV, Médias &amp; Artistique</span>
+                <h3 class="font-serif text-xl font-medium text-charcoal mt-0.5">Regard Argentique</h3>
+              </div>
+              <span class="w-9 h-9 rounded-full border border-charcoal/15 flex items-center justify-center text-charcoal/70 group-hover:bg-gold group-hover:border-gold group-hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" /></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- Item 6: Mirror Reflection -->
+          <article class="portfolio-item group relative overflow-hidden rounded-xl bg-ivory cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 reveal" data-categories="portraits corporate associations" data-title="Reflet Doré — Mise en Scène Architecturale" data-category-label="Portraits &amp; Corporate" data-src="assets/images/about/marwen-mirror-reflection.jpg">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="assets/images/about/marwen-mirror-reflection.jpg" alt="Reflet du photographe dans un miroir doré avec appareil Nikon" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div class="p-5 flex items-center justify-between border-t border-charcoal/5">
+              <div>
+                <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-gold">Portraits &amp; Artistique</span>
+                <h3 class="font-serif text-xl font-medium text-charcoal mt-0.5">Reflet Doré</h3>
+              </div>
+              <span class="w-9 h-9 rounded-full border border-charcoal/15 flex items-center justify-center text-charcoal/70 group-hover:bg-gold group-hover:border-gold group-hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" /></svg>
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Scalable Pagination ("Charger plus" for large galleries) -->
+        <div id="portfolio-load-more-wrap" class="mt-12 text-center hidden">
+          <button id="portfolio-load-more-btn" type="button" class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-charcoal/20 bg-ivory hover:bg-charcoal hover:text-white text-xs font-semibold tracking-wider uppercase text-charcoal transition-all duration-300">
+            <span>Charger plus</span>
+            <span id="portfolio-remaining-badge" class="text-[11px] opacity-70"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. CINEMA, DRONE & TV VIDEO SHOWCASE (DARK GALLERY SECTION)
+         =================================================================== -->
+    <section id="videos" class="py-24 lg:py-28 bg-charcoal text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div class="max-w-2xl">
+            <p class="text-[11px] font-semibold tracking-[0.28em] uppercase text-gold-light mb-3">Cinéma &amp; Broadcast</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-medium text-white tracking-tight">Vidéos, Drone &amp; Productions TV</h2>
+            <p class="mt-4 text-sm sm:text-base text-white/70 leading-relaxed">
+              Survolez une réalisation pour un aperçu instantané ou cliquez pour lancer la projection plein écran avec piste audio.
+            </p>
+          </div>
+          <a href="#contact" class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-gold-light hover:text-white transition-colors shrink-0">
+            <span>Réserver une captation vidéo</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </a>
+        </div>
+
+        <div id="video-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Video Card 1 -->
+          <div class="video-card group rounded-2xl overflow-hidden bg-white/[0.04] border border-white/10 hover:border-gold/60 transition-all duration-500 cursor-pointer reveal"
+               data-video-src="assets/videos/film-1.mp4"
+               data-video-title="Teaser &amp; Aftermovie Cinématique"
+               data-video-category="Mariages &amp; Événements">
+            <div class="relative aspect-[9/14] sm:aspect-[4/5] bg-black overflow-hidden">
+              <video class="video-preview w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" src="assets/videos/film-1.mp4#t=0.5" muted loop playsinline preload="metadata"></video>
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-charcoal/20 pointer-events-none"></div>
+              <!-- Play Button Overlay -->
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="w-14 h-14 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:bg-gold group-hover:border-gold group-hover:scale-110 transition-all duration-300">
+                  <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                </span>
+              </div>
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1 rounded-full bg-charcoal/75 backdrop-blur-md border border-white/15 text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-light">
+                  Aftermovie
+                </span>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-gold-light font-medium">Mariages &amp; Événements</p>
+              <h3 class="font-serif text-2xl font-medium text-white mt-1">Teaser &amp; Aftermovie Cinématique</h3>
+            </div>
+          </div>
+
+          <!-- Video Card 2 -->
+          <div class="video-card group rounded-2xl overflow-hidden bg-white/[0.04] border border-white/10 hover:border-gold/60 transition-all duration-500 cursor-pointer reveal"
+               data-video-src="assets/videos/film-2.mp4"
+               data-video-title="Reportage Corporate &amp; TV"
+               data-video-category="Entreprises &amp; Médias">
+            <div class="relative aspect-[9/14] sm:aspect-[4/5] bg-black overflow-hidden">
+              <video class="video-preview w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" src="assets/videos/film-2.mp4#t=0.5" muted loop playsinline preload="metadata"></video>
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-charcoal/20 pointer-events-none"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="w-14 h-14 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:bg-gold group-hover:border-gold group-hover:scale-110 transition-all duration-300">
+                  <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                </span>
+              </div>
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1 rounded-full bg-charcoal/75 backdrop-blur-md border border-white/15 text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-light">
+                  Reportage TV
+                </span>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-gold-light font-medium">Entreprises &amp; Médias</p>
+              <h3 class="font-serif text-2xl font-medium text-white mt-1">Reportage Corporate &amp; TV</h3>
+            </div>
+          </div>
+
+          <!-- Video Card 3 -->
+          <div class="video-card group rounded-2xl overflow-hidden bg-white/[0.04] border border-white/10 hover:border-gold/60 transition-all duration-500 cursor-pointer reveal"
+               data-video-src="assets/videos/film-3.mp4"
+               data-video-title="Réalisation Visuelle &amp; Drone"
+               data-video-category="Prises de vue Aériennes">
+            <div class="relative aspect-[9/14] sm:aspect-[4/5] bg-black overflow-hidden">
+              <video class="video-preview w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" src="assets/videos/film-3.mp4#t=0.5" muted loop playsinline preload="metadata"></video>
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-charcoal/20 pointer-events-none"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="w-14 h-14 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:bg-gold group-hover:border-gold group-hover:scale-110 transition-all duration-300">
+                  <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                </span>
+              </div>
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1 rounded-full bg-charcoal/75 backdrop-blur-md border border-white/15 text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-light">
+                  Cinéma &amp; Drone
+                </span>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-gold-light font-medium">Prises de vue Aériennes</p>
+              <h3 class="font-serif text-2xl font-medium text-white mt-1">Réalisation Visuelle &amp; Drone</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scalable Pagination ("Charger plus" for large galleries) -->
+        <div id="portfolio-load-more-wrap" class="mt-12 text-center hidden">
+          <button id="portfolio-load-more-btn" type="button" class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-charcoal/20 bg-ivory hover:bg-charcoal hover:text-white text-xs font-semibold tracking-wider uppercase text-charcoal transition-all duration-300">
+            <span>Charger plus</span>
+            <span id="portfolio-remaining-badge" class="text-[11px] opacity-70"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. COMPREHENSIVE SERVICES & SECTORS GRID (2-ROW ARCHITECTURE)
+         =================================================================== -->
+    <section id="services" class="py-24 lg:py-28 bg-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <p class="text-[11px] font-semibold tracking-[0.28em] uppercase text-gold mb-3">Prestations Sur Mesure</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal tracking-tight">Domaines &amp; Savoir-Faire</h2>
+          <p class="mt-4 text-sm sm:text-base text-charcoal/70 leading-relaxed">
+            Des prestations photographiques et audiovisuelles pensées pour les particuliers, les institutions et les médias.
+          </p>
+        </div>
+
+        <!-- Row 1 — Domaines d'Intervention (Sectors) -->
+        <div class="mb-12">
+          <p class="text-xs font-semibold tracking-[0.22em] uppercase text-charcoal/50 mb-6 text-center sm:text-left reveal">
+            01 — Domaines d'Intervention
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Sector 1 -->
+            <div class="service-portal-card group cursor-pointer bg-white p-8 rounded-2xl border border-charcoal/5 shadow-sm hover:shadow-xl hover:border-gold/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between reveal" data-target-filter="mariages" data-service-option="Mariage" role="button" tabindex="0">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-ivory flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-colors mb-6">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-charcoal mb-3">Mariages &amp; Cérémonies</h3>
+                <p class="text-sm text-charcoal/70 leading-relaxed">
+                  Reportage photo &amp; vidéo complet de votre union, des préparatifs jusqu'à la soirée.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-charcoal/5 flex items-center justify-between text-xs font-semibold">
+                <span class="text-gold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">Voir la galerie &rarr;</span>
+                <button type="button" class="service-quote-btn text-charcoal/50 hover:text-charcoal underline-offset-2 hover:underline" data-service-option="Mariage">Devis</button>
+              </div>
+            </div>
+
+            <!-- Sector 2 -->
+            <div class="service-portal-card group cursor-pointer bg-white p-8 rounded-2xl border border-charcoal/5 shadow-sm hover:shadow-xl hover:border-gold/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between reveal" data-target-filter="corporate" data-service-option="Entreprise" role="button" tabindex="0">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-ivory flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-colors mb-6">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-charcoal mb-3">Entreprises &amp; Corporate</h3>
+                <p class="text-sm text-charcoal/70 leading-relaxed">
+                  Événements d'entreprise, branding, séminaires, lancements &amp; mise en valeur de produits.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-charcoal/5 flex items-center justify-between text-xs font-semibold">
+                <span class="text-gold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">Voir la galerie &rarr;</span>
+                <button type="button" class="service-quote-btn text-charcoal/50 hover:text-charcoal underline-offset-2 hover:underline" data-service-option="Entreprise">Devis</button>
+              </div>
+            </div>
+
+            <!-- Sector 3 -->
+            <div class="service-portal-card group cursor-pointer bg-white p-8 rounded-2xl border border-charcoal/5 shadow-sm hover:shadow-xl hover:border-gold/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between reveal" data-target-filter="associations" data-service-option="Association" role="button" tabindex="0">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-ivory flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-colors mb-6">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-charcoal mb-3">Associations &amp; ONG</h3>
+                <p class="text-sm text-charcoal/70 leading-relaxed">
+                  Couverture d'actions associatives, conférences, forums culturels &amp; projets sociaux.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-charcoal/5 flex items-center justify-between text-xs font-semibold">
+                <span class="text-gold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">Voir la galerie &rarr;</span>
+                <button type="button" class="service-quote-btn text-charcoal/50 hover:text-charcoal underline-offset-2 hover:underline" data-service-option="Association">Devis</button>
+              </div>
+            </div>
+
+            <!-- Sector 4 -->
+            <div class="service-portal-card group cursor-pointer bg-white p-8 rounded-2xl border border-charcoal/5 shadow-sm hover:shadow-xl hover:border-gold/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between reveal" data-target-filter="tv" data-service-option="Production TV" role="button" tabindex="0">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-ivory flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-colors mb-6">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M23 7l-7 5 7 5V7zM1 5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H1V5z" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-charcoal mb-3">Chaînes TV &amp; Médias</h3>
+                <p class="text-sm text-charcoal/70 leading-relaxed">
+                  Captation professionnelle, plateaux, reportages &amp; production audiovisuelle broadcast.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-charcoal/5 flex items-center justify-between text-xs font-semibold">
+                <span class="text-gold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">Voir la galerie &rarr;</span>
+                <button type="button" class="service-quote-btn text-charcoal/50 hover:text-charcoal underline-offset-2 hover:underline" data-service-option="Production TV">Devis</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2 — Savoir-Faire Technique -->
+        <div class="mb-12">
+          <p class="text-xs font-semibold tracking-[0.22em] uppercase text-charcoal/50 mb-6 text-center sm:text-left reveal">
+            02 — Savoir-Faire Technique
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white/80 px-6 py-5 rounded-xl border border-charcoal/10 flex items-center gap-4 reveal">
+              <span class="w-10 h-10 rounded-full bg-gold/10 text-gold flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+              </span>
+              <span class="font-medium text-sm text-charcoal">Photos &amp; Vidéo HD</span>
+            </div>
+
+            <div class="bg-white/80 px-6 py-5 rounded-xl border border-charcoal/10 flex items-center gap-4 reveal">
+              <span class="w-10 h-10 rounded-full bg-gold/10 text-gold flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3 7h4l2 2M15 9l2-2h4M3 17h4l2-2M15 15l2 2h4" /></svg>
+              </span>
+              <span class="font-medium text-sm text-charcoal">Prises de vue Drone</span>
+            </div>
+
+            <div class="bg-white/80 px-6 py-5 rounded-xl border border-charcoal/10 flex items-center gap-4 reveal">
+              <span class="w-10 h-10 rounded-full bg-gold/10 text-gold flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path stroke-linecap="round" stroke-linejoin="round" d="M10 8l6 4-6 4V8z" /></svg>
+              </span>
+              <span class="font-medium text-sm text-charcoal">Aftermovie &amp; Teaser</span>
+            </div>
+
+            <div class="bg-white/80 px-6 py-5 rounded-xl border border-charcoal/10 flex items-center gap-4 reveal">
+              <span class="w-10 h-10 rounded-full bg-gold/10 text-gold flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" /></svg>
+              </span>
+              <span class="font-medium text-sm text-charcoal">Retouche &amp; Étalonnage Professionnel</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prominent Mobility Banner -->
+        <div class="bg-charcoal text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg reveal">
+          <div class="flex items-center gap-4 text-center md:text-left">
+            <span class="hidden sm:flex w-12 h-12 rounded-full bg-gold/20 text-gold-light items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <p data-setting="mobilityBanner" class="text-sm sm:text-base font-light text-white/90">
+              <strong class="font-semibold text-gold-light">Basé à Sidi Hssin (Tunis)</strong> — Disponible et mobile sur toute la Tunisie pour vos événements et tournages.
+            </p>
+          </div>
+          <a href="#contact" class="px-6 py-3 rounded-full bg-gold hover:bg-gold-light text-white text-xs font-semibold tracking-wider uppercase transition-colors shrink-0">
+            Planifier un déplacement
+          </a>
+        </div>
+
+        <!-- Scalable Pagination ("Charger plus" for large galleries) -->
+        <div id="portfolio-load-more-wrap" class="mt-12 text-center hidden">
+          <button id="portfolio-load-more-btn" type="button" class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-charcoal/20 bg-ivory hover:bg-charcoal hover:text-white text-xs font-semibold tracking-wider uppercase text-charcoal transition-all duration-300">
+            <span>Charger plus</span>
+            <span id="portfolio-remaining-badge" class="text-[11px] opacity-70"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. À PROPOS (THE PHOTOGRAPHER & FILMMAKER)
+         =================================================================== -->
+    <section id="apropos" class="py-24 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Left: Portrait Showcase -->
+          <div class="lg:col-span-5 reveal">
+            <div class="relative">
+              <div class="absolute -inset-3 rounded-2xl border border-gold/35 pointer-events-none"></div>
+              <div class="relative rounded-2xl overflow-hidden bg-ivory shadow-xl aspect-[4/5]">
+                <img
+                  id="about-main-photo"
+                  src="assets/images/about/marwen-nikon-fm2.jpg"
+                  alt="Marwen Oueslati avec son appareil photo Nikon FM2"
+                  class="w-full h-full object-cover transition-opacity duration-300"
+                />
+              </div>
+            </div>
+
+            <!-- Interactive Portrait Thumbnails -->
+            <div id="about-thumbs-grid" class="grid grid-cols-4 gap-3 mt-5">
+              <button type="button" class="about-thumb active rounded-lg overflow-hidden aspect-square border-2 border-gold transition-all" data-src="assets/images/about/marwen-nikon-fm2.jpg" aria-label="Portrait Nikon FM2">
+                <img src="assets/images/about/marwen-nikon-fm2.jpg" alt="Marwen Nikon FM2" class="w-full h-full object-cover" />
+              </button>
+              <button type="button" class="about-thumb rounded-lg overflow-hidden aspect-square border-2 border-transparent opacity-70 hover:opacity-100 transition-all" data-src="assets/images/about/marwen-vest-bowtie.jpg" aria-label="Portrait en costume">
+                <img src="assets/images/about/marwen-vest-bowtie.jpg" alt="Marwen en costume" class="w-full h-full object-cover object-top" />
+              </button>
+              <button type="button" class="about-thumb rounded-lg overflow-hidden aspect-square border-2 border-transparent opacity-70 hover:opacity-100 transition-all" data-src="assets/images/about/marwen-mirror-reflection.jpg" aria-label="Reflet miroir doré">
+                <img src="assets/images/about/marwen-mirror-reflection.jpg" alt="Reflet dans miroir doré" class="w-full h-full object-cover" />
+              </button>
+              <button type="button" class="about-thumb rounded-lg overflow-hidden aspect-square border-2 border-transparent opacity-70 hover:opacity-100 transition-all" data-src="assets/images/about/marwen-portrait-closeup.jpg" aria-label="Portrait gros plan">
+                <img src="assets/images/about/marwen-portrait-closeup.jpg" alt="Portrait rapproché de Marwen Oueslati" class="w-full h-full object-cover" />
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Biography -->
+          <div class="lg:col-span-7 reveal">
+            <p class="text-[11px] font-semibold tracking-[0.28em] uppercase text-gold mb-3">À Propos</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal tracking-tight leading-[1.12] mb-6">
+              L'œil du conteur,<br />la précision du réalisateur
+            </h2>
+
+            <div id="about-bio-container" class="space-y-5 text-base text-charcoal/75 leading-relaxed">
+              <p>
+                Passionné par l'image sous toutes ses formes, <strong class="text-charcoal font-semibold">Marwen Oueslati</strong> conjugue l'émotion pure du reportage de mariage à l'exigence technique de la production audiovisuelle professionnelle.
+              </p>
+              <p>
+                Qu'il s'agisse de capter un regard complice lors d'une cérémonie intime, de sublimer l'image de marque d'une entreprise, de documenter l'impact d'une association ou d'assurer une captation pour les chaînes de télévision, chaque projet bénéficie d'une direction artistique soignée et d'un étalonnage cinématographique sur mesure.
+              </p>
+              <p>
+                Attaché à la culture visuelle et à la lumière naturelle de la Tunisie, il intervient depuis <strong class="text-charcoal font-semibold">Sidi Hssin (Tunis)</strong> sur l'ensemble du territoire tunisien avec un équipement complet : boîtiers plein format, optique cinéma, drone stabilisé et studio mobile.
+              </p>
+            </div>
+
+            <!-- Key Highlights -->
+            <div class="grid grid-cols-3 gap-6 pt-8 mt-8 border-t border-charcoal/10">
+              <div>
+                <p class="font-serif text-3xl sm:text-4xl font-semibold text-gold">100%</p>
+                <p class="text-xs text-charcoal/65 mt-1">Mobile sur toute la Tunisie</p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl sm:text-4xl font-semibold text-gold">4K / HD</p>
+                <p class="text-xs text-charcoal/65 mt-1">Photo, Vidéo &amp; Drone</p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl sm:text-4xl font-semibold text-gold">4 Pôles</p>
+                <p class="text-xs text-charcoal/65 mt-1">Mariage, Corporate, ONG &amp; TV</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scalable Pagination ("Charger plus" for large galleries) -->
+        <div id="portfolio-load-more-wrap" class="mt-12 text-center hidden">
+          <button id="portfolio-load-more-btn" type="button" class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-charcoal/20 bg-ivory hover:bg-charcoal hover:text-white text-xs font-semibold tracking-wider uppercase text-charcoal transition-all duration-300">
+            <span>Charger plus</span>
+            <span id="portfolio-remaining-badge" class="text-[11px] opacity-70"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. DIRECT CONTACT, BOOKING & FORM
+         =================================================================== -->
+    <section id="contact" class="py-24 lg:py-28 bg-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <p class="text-[11px] font-semibold tracking-[0.28em] uppercase text-gold mb-3">Réservations &amp; Devis</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal tracking-tight">Parlons de votre projet</h2>
+          <p class="mt-4 text-sm sm:text-base text-charcoal/70 leading-relaxed">
+            Vérifiez nos disponibilités ou demandez un devis personnalisé pour votre mariage, événement d'entreprise ou tournage TV.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left: Booking / Quote Form -->
+          <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-2xl border border-charcoal/5 shadow-sm reveal">
+            <form id="booking-form" class="space-y-6" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Nom / Organisme *</label>
+                  <input id="client-name" name="name" type="text" required placeholder="Ex. Amira Ben Ali / Société..." class="w-full px-4 py-3 rounded-xl bg-ivory/70 border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-gold focus:bg-white transition-colors" />
+                </div>
+                <div>
+                  <label for="client-phone" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Téléphone *</label>
+                  <input id="client-phone" name="phone" type="tel" required placeholder="Ex. 25 909 708" class="w-full px-4 py-3 rounded-xl bg-ivory/70 border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-gold focus:bg-white transition-colors" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div>
+                  <label for="project-type" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Type de projet *</label>
+                  <select id="project-type" name="projectType" required class="w-full px-4 py-3 rounded-xl bg-ivory/70 border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-gold focus:bg-white transition-colors">
+                    <option value="Mariage">Mariage &amp; Cérémonie</option>
+                    <option value="Entreprise">Entreprise &amp; Corporate</option>
+                    <option value="Association">Association &amp; ONG</option>
+                    <option value="Production TV">Production TV &amp; Médias</option>
+                    <option value="Drone">Prises de vue Drone</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="project-city" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Ville / Lieu en Tunisie</label>
+                  <input id="project-city" name="city" type="text" placeholder="Tunis, Sousse, Hammamet..." class="w-full px-4 py-3 rounded-xl bg-ivory/70 border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-gold focus:bg-white transition-colors" />
+                </div>
+                <div>
+                  <label for="project-date" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Date</label>
+                  <input id="project-date" name="date" type="date" class="w-full px-4 py-3 rounded-xl bg-ivory/70 border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-gold focus:bg-white transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="project-message" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Message &amp; Détails</label>
+                <textarea id="project-message" name="message" rows="4" placeholder="Décrivez votre événement, vos besoins (photos, vidéo, drone, aftermovie)..." class="w-full px-4 py-3 rounded-xl bg-ivory/70 border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-gold focus:bg-white transition-colors resize-none"></textarea>
+              </div>
+
+              <div id="form-feedback" class="hidden rounded-xl p-4 text-sm"></div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <button type="submit" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-charcoal hover:bg-gold text-white text-xs font-semibold tracking-wider uppercase rounded-full transition-colors duration-300 shadow-sm">
+                  <span>Envoyer ma demande</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
+                </button>
+                <span class="text-xs text-charcoal/55 text-center sm:text-left">Réponse rapide garantie par téléphone ou WhatsApp.</span>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Direct Contact Card -->
+          <div class="lg:col-span-5 bg-charcoal text-white p-8 sm:p-10 rounded-2xl shadow-xl space-y-8 reveal">
+            <div>
+              <p class="text-[11px] font-semibold tracking-[0.25em] uppercase text-gold-light mb-2">Contact Direct</p>
+              <h3 class="font-serif text-3xl font-medium text-white">Marwen Oueslati</h3>
+              <p class="text-sm text-white/65 mt-1">Photographe &amp; Producteur Audiovisuel</p>
+            </div>
+
+            <div class="space-y-6 border-t border-white/10 pt-6">
+              <!-- Phone & WhatsApp -->
+              <div class="flex items-start gap-4">
+                <span class="w-10 h-10 rounded-xl bg-white/10 text-gold-light flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-white/50 mb-1">Téléphone &amp; WhatsApp</p>
+                  <a href="tel:+21625909708" data-phone-link class="block text-lg font-semibold text-white hover:text-gold-light transition-colors" data-setting="phoneIntl">+216 25 909 708</a>
+                  <a href="https://wa.me/21625909708" data-wa-link target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-gold-light hover:underline mt-1">
+                    <span>Discuter sur WhatsApp</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" /></svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Location -->
+              <div class="flex items-start gap-4">
+                <span class="w-10 h-10 rounded-xl bg-white/10 text-gold-light flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-white/50 mb-1">Localisation</p>
+                  <p data-setting="locationShort" class="text-sm font-medium text-white">Sidi Hssin, Tunis</p>
+                  <p data-setting="locationFull" class="text-xs text-white/65 mt-0.5">Déplacement dans toute la Tunisie</p>
+                </div>
+              </div>
+
+              <!-- Socials -->
+              <div class="flex items-start gap-4">
+                <span class="w-10 h-10 rounded-xl bg-white/10 text-gold-light flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-white/50 mb-2">Réseaux Sociaux</p>
+                  <div class="flex flex-wrap gap-3">
+                    <a data-fb-link href="https://www.facebook.com/search/top?q=Marwen%20Oueslati%20Photographe" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-gold text-xs font-medium text-white transition-colors">
+                      Facebook &bull; Marwen Oueslati Photographe
+                    </a>
+                    <a data-ig-link href="https://www.instagram.com/explore/tags/marwenoueslatiphotographe/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-gold text-xs font-medium text-white transition-colors">
+                      Instagram &bull; Marwen Oueslati Photographe
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scalable Pagination ("Charger plus" for large galleries) -->
+        <div id="portfolio-load-more-wrap" class="mt-12 text-center hidden">
+          <button id="portfolio-load-more-btn" type="button" class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-charcoal/20 bg-ivory hover:bg-charcoal hover:text-white text-xs font-semibold tracking-wider uppercase text-charcoal transition-all duration-300">
+            <span>Charger plus</span>
+            <span id="portfolio-remaining-badge" class="text-[11px] opacity-70"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="bg-charcoal text-white border-t border-white/10 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+      <svg class="w-24 h-14 text-white mb-2" aria-hidden="true">
+        <use href="#mo-monogram-mark"></use>
+      </svg>
+      <p class="font-serif text-xl tracking-[0.2em] uppercase font-semibold text-white">Marwen Oueslati</p>
+      <div class="flex items-center justify-center gap-3 mt-1 mb-6">
+        <span class="h-px w-6 bg-gold/60"></span>
+        <span class="text-[10px] tracking-[0.38em] uppercase text-gold-light font-medium">Photographe</span>
+        <span class="h-px w-6 bg-gold/60"></span>
+      </div>
+
+      <nav class="flex flex-wrap justify-center gap-x-7 gap-y-2 text-xs text-white/65 mb-8">
+        <a href="#accueil" class="hover:text-gold-light transition-colors">Accueil</a>
+        <a href="#portfolio" class="hover:text-gold-light transition-colors">Portfolio</a>
+        <a href="#videos" class="hover:text-gold-light transition-colors">Vidéos &amp; TV</a>
+        <a href="#services" class="hover:text-gold-light transition-colors">Services</a>
+        <a href="#apropos" class="hover:text-gold-light transition-colors">À Propos</a>
+        <a href="#contact" class="hover:text-gold-light transition-colors">Contact</a>
+      </nav>
+
+      <p class="text-xs text-white/45">
+        &copy; 2026 Marwen Oueslati — Photographe &amp; Production Média. <span data-setting="locationFull">Sidi Hssin, Tunis — Toute la Tunisie.</span>
+        &bull; <a href="admin.php" class="text-white/55 hover:text-gold-light underline-offset-2 hover:underline transition-colors">Espace Studio</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FLOATING WHATSAPP & CALL QUICK-ACTION BUTTON
+       ===================================================================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+    <a href="tel:+21625909708" data-phone-link class="group flex items-center gap-2.5 bg-charcoal text-white px-4 py-2.5 rounded-full shadow-lg border border-white/15 hover:bg-gold transition-all duration-300" aria-label="Appeler le 25 909 708">
+      <svg class="w-4 h-4 text-gold-light group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span data-setting="phoneDisplay" class="text-xs font-semibold tracking-wide hidden sm:inline">25 909 708</span>
+    </a>
+
+    <a href="https://wa.me/21625909708" data-wa-link target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-3 rounded-full shadow-xl transition-all duration-300 hover:scale-105" aria-label="Contacter sur WhatsApp">
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.375c1.469.797 3.109 1.219 4.766 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z" />
+      </svg>
+      <span class="text-xs font-semibold tracking-wide">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- =====================================================================
+       FULL-SCREEN PHOTO LIGHTBOX MODAL
+       ===================================================================== -->
+  <div id="lightbox-modal" class="modal-backdrop fixed inset-0 z-[90] bg-charcoal/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Visionneuse photo">
+    <button id="lightbox-close" type="button" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-gold text-white flex items-center justify-center transition-colors" aria-label="Fermer">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+    </button>
+
+    <button id="lightbox-prev" type="button" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/10 hover:bg-gold text-white flex items-center justify-center transition-colors" aria-label="Image précédente">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+    </button>
+
+    <div class="max-w-5xl w-full flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto max-w-full rounded-xl shadow-2xl object-contain" />
+      <div class="mt-4 text-center">
+        <p id="lightbox-cat" class="text-[11px] uppercase tracking-[0.22em] text-gold-light font-semibold"></p>
+        <p id="lightbox-title" class="font-serif text-2xl text-white mt-0.5"></p>
+      </div>
+    </div>
+
+    <button id="lightbox-next" type="button" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-gold text-white flex items-center justify-center transition-colors" aria-label="Image suivante">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       FULL-SCREEN VIDEO THEATER MODAL
+       ===================================================================== -->
+  <div id="video-modal" class="modal-backdrop fixed inset-0 z-[90] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Lecteur vidéo cinéma">
+    <button id="video-modal-close" type="button" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-gold text-white flex items-center justify-center transition-colors" aria-label="Fermer la vidéo">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+    </button>
+
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <div class="w-full rounded-2xl overflow-hidden bg-black border border-white/10 shadow-2xl">
+        <video id="theater-player" controls playsinline class="w-full max-h-[76vh] bg-black"></video>
+      </div>
+      <div class="mt-4 text-center">
+        <p id="video-modal-cat" class="text-[11px] uppercase tracking-[0.22em] text-gold-light font-semibold"></p>
+        <p id="video-modal-title" class="font-serif text-2xl text-white mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
