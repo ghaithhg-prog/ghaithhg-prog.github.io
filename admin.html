@@ -12,27 +12,156 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    .admin-main { padding: 36px 0 80px; }
+    .admin-main { padding: var(--space-lg) 0 var(--space-2xl); }
     .admin-hero {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 28px;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
     }
-    .admin-hero h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); letter-spacing: -0.025em; }
-    .admin-hero p { color: var(--text-soft); font-size: 0.94rem; margin-top: 8px; max-width: 640px; }
+    .admin-hero h1 { font-size: clamp(var(--text-lg), 3.2vw, var(--text-xl)); letter-spacing: -0.025em; }
+    .admin-hero p { color: var(--text-soft); font-size: 0.94rem; margin-top: var(--space-xs); max-width: 62ch; }
     .admin-top-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Analytics & Statistics Panel */
+    .analytics-panel { padding: var(--space-md); margin-bottom: var(--space-lg); }
+    .analytics-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .kpi-card {
+      padding: var(--space-sm) 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(9, 13, 22, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    [data-theme="light"] .kpi-card {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .kpi-sub { font-size: 0.76rem; color: var(--text-soft); }
+
+    .analytics-split {
+      display: grid;
+      grid-template-columns: 1.618fr 1fr;
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .releases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .release-card {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.025);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    [data-theme="light"] .release-card {
+      background: rgba(15, 23, 42, 0.028);
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    .release-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .release-head h3 { font-size: 0.96rem; }
+    .release-total {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+    }
+    [data-theme="light"] .release-total {
+      background: rgba(2, 132, 199, 0.1);
+      border-color: rgba(2, 132, 199, 0.28);
+    }
+    .release-assets { display: flex; flex-direction: column; gap: 6px; }
+    .asset-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+    .asset-name { overflow-wrap: anywhere; line-height: 1.35; }
+    .asset-size { opacity: 0.65; white-space: nowrap; }
+    .asset-count { font-weight: 700; color: var(--text); flex-shrink: 0; }
+
+    .gc-box {
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(9, 13, 22, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    [data-theme="light"] .gc-box {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    .gc-box h3 { font-size: 0.96rem; }
+    .gc-box p, .gc-box li { font-size: 0.8rem; color: var(--text-soft); line-height: 1.55; }
+    .gc-box ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+    .gc-form { display: flex; gap: 8px; }
+    .gc-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: rgba(9, 13, 22, 0.65);
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+    [data-theme="light"] .gc-form input {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.15);
+    }
+    .stats-meta { font-size: 0.76rem; color: var(--text-dim); }
 
     .admin-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 24px;
+      grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+      gap: var(--space-md);
       align-items: start;
     }
 
-    .admin-panel { padding: 26px; }
+    .admin-panel { padding: var(--space-md); }
     .admin-panel-head {
       display: flex;
       flex-wrap: wrap;
@@ -213,13 +342,18 @@
     .copy-feedback { font-size: 0.82rem; font-weight: 600; color: var(--green); }
     .btn-sm { padding: 9px 16px; font-size: 0.84rem; }
 
+    @media (max-width: 1024px) {
+      .analytics-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .analytics-split { grid-template-columns: 1fr; }
+    }
     @media (max-width: 980px) {
       .admin-layout { grid-template-columns: 1fr; }
       .admin-sticky { position: static; }
     }
     @media (max-width: 600px) {
+      .analytics-kpis { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
-      .admin-panel { padding: 20px 16px; }
+      .admin-panel, .analytics-panel { padding: 20px 16px; }
     }
   </style>
   <script>
@@ -296,6 +430,66 @@
           <button type="button" class="btn btn-ghost btn-sm" id="btn-download-json">Download JSON</button>
         </div>
       </div>
+
+      <!-- Analytics & Live GitHub Release Download Stats -->
+      <section class="glass analytics-panel" aria-label="Analytics and download statistics">
+        <div class="admin-panel-head">
+          <div>
+            <h2>Analytics &amp; Live Download Statistics</h2>
+            <span class="stats-meta" id="stats-updated">Fetching live stats…</span>
+          </div>
+          <div class="admin-top-actions">
+            <span class="card-status card-status--dev" id="visits-status">Checking visits</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-stats">Refresh Stats</button>
+          </div>
+        </div>
+
+        <div class="analytics-kpis">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Site Visits</span>
+            <strong class="kpi-value" id="kpi-visits-all">—</strong>
+            <span class="kpi-sub" id="kpi-visits-all-sub">All-time (GoatCounter)</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Last 24 Hours</span>
+            <strong class="kpi-value" id="kpi-visits-24h">—</strong>
+            <span class="kpi-sub" id="kpi-visits-24h-sub">Recent site visits</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Game Downloads</span>
+            <strong class="kpi-value" id="kpi-gh-downloads">—</strong>
+            <span class="kpi-sub">GitHub Releases API (live)</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Published Releases</span>
+            <strong class="kpi-value" id="kpi-gh-releases">—</strong>
+            <span class="kpi-sub">ghaithhg-prog.github.io</span>
+          </div>
+        </div>
+
+        <div class="analytics-split">
+          <div>
+            <div class="releases-grid" id="releases-grid">
+              <div class="release-card">
+                <span class="stats-meta">Loading live GitHub Release downloads…</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="gc-box" aria-label="Visitor counter configuration">
+            <h3>Visitor Counter (GoatCounter)</h3>
+            <p id="gc-note">Tracks privacy-friendly visits on <code>index.html</code> without cookies. Configure your GoatCounter site code below:</p>
+            <form class="gc-form" id="gc-form">
+              <input type="text" id="gc-site-input" placeholder="ghaithhg-prog" aria-label="GoatCounter site code">
+              <button type="submit" class="btn btn-primary btn-sm">Save &amp; Check</button>
+            </form>
+            <ol>
+              <li>Create a free site at <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">goatcounter.com</a> with code <code id="gc-code-preview">ghaithhg-prog</code>.</li>
+              <li>In GoatCounter <strong>Settings → Site</strong>, enable <em>"Allow adding visitor counts on your website"</em> so all-time &amp; 24h counts load here automatically.</li>
+            </ol>
+          </aside>
+        </div>
+      </section>
 
       <div class="admin-layout">
         <!-- Left: Project Selector + Editor Form -->
@@ -1054,6 +1248,145 @@ ${chipsHtml}
 
       renderPills();
       loadForm(catalog[activeIndex]);
+
+      /* ------------------------------------- live analytics + GitHub stats */
+      const REPO_RELEASES_API = "https://api.github.com/repos/ghaithhg-prog/ghaithhg-prog.github.io/releases";
+      const GC_STORAGE_KEY = "mgg-goatcounter-site";
+      const kpiVisitsAll = document.getElementById("kpi-visits-all");
+      const kpiVisitsAllSub = document.getElementById("kpi-visits-all-sub");
+      const kpiVisits24h = document.getElementById("kpi-visits-24h");
+      const kpiVisits24hSub = document.getElementById("kpi-visits-24h-sub");
+      const kpiGhDownloads = document.getElementById("kpi-gh-downloads");
+      const kpiGhReleases = document.getElementById("kpi-gh-releases");
+      const visitsStatusEl = document.getElementById("visits-status");
+      const releasesGridEl = document.getElementById("releases-grid");
+      const statsUpdatedEl = document.getElementById("stats-updated");
+      const gcForm = document.getElementById("gc-form");
+      const gcSiteInput = document.getElementById("gc-site-input");
+      const gcCodePreview = document.getElementById("gc-code-preview");
+
+      function getGoatCounterSite() {
+        try {
+          return (localStorage.getItem(GC_STORAGE_KEY) || "ghaithhg-prog").trim() || "ghaithhg-prog";
+        } catch (e) {
+          return "ghaithhg-prog";
+        }
+      }
+
+      function formatReleaseTitle(tag, name) {
+        if (name && name.trim()) return name.trim();
+        return tag.replace(/-v\d+$/i, "").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes) return "";
+        const mb = bytes / (1024 * 1024);
+        return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
+      }
+
+      async function loadGitHubReleaseStats() {
+        try {
+          const res = await fetch(REPO_RELEASES_API, { headers: { Accept: "application/vnd.github+json" } });
+          if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+          const releases = await res.json();
+
+          let totalDownloads = 0;
+          releases.forEach((rel) => {
+            (rel.assets || []).forEach((a) => {
+              totalDownloads += Number(a.download_count || 0);
+            });
+          });
+
+          kpiGhDownloads.textContent = totalDownloads.toLocaleString();
+          kpiGhReleases.textContent = String(releases.length);
+
+          if (!releases.length) {
+            releasesGridEl.innerHTML = `<div class="release-card"><span class="stats-meta">No published GitHub Releases yet.</span></div>`;
+            return;
+          }
+
+          releasesGridEl.innerHTML = releases.map((rel) => {
+            const assets = rel.assets || [];
+            const relTotal = assets.reduce((sum, a) => sum + Number(a.download_count || 0), 0);
+            const title = escHtml(formatReleaseTitle(rel.tag_name, rel.name));
+            const tag = escHtml(rel.tag_name);
+            const assetsHtml = assets.map((a) => `
+              <div class="asset-row">
+                <span class="asset-name">${escHtml(a.name)} <small class="asset-size">(${formatBytes(a.size)})</small></span>
+                <span class="asset-count">${Number(a.download_count || 0).toLocaleString()}</span>
+              </div>
+            `).join("");
+
+            return `
+              <article class="release-card">
+                <div class="release-head">
+                  <div>
+                    <h3>${title}</h3>
+                    <span class="stats-meta">${tag}</span>
+                  </div>
+                  <span class="release-total">${relTotal.toLocaleString()} dl</span>
+                </div>
+                <div class="release-assets">${assetsHtml}</div>
+              </article>
+            `;
+          }).join("");
+        } catch (err) {
+          kpiGhDownloads.textContent = "—";
+          kpiGhReleases.textContent = "—";
+          releasesGridEl.innerHTML = `<div class="release-card"><span class="stats-meta">Unable to reach GitHub Releases API right now (${escHtml(err.message)}).</span></div>`;
+        }
+      }
+
+      async function loadGoatCounterStats() {
+        const site = getGoatCounterSite();
+        if (gcSiteInput) gcSiteInput.value = site;
+        if (gcCodePreview) gcCodePreview.textContent = site;
+
+        const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        const allUrl = `https://${encodeURIComponent(site)}.goatcounter.com/counter/TOTAL.json`;
+        const dayUrl = `https://${encodeURIComponent(site)}.goatcounter.com/counter/TOTAL.json?start=${yesterday}`;
+
+        try {
+          const [allRes, dayRes] = await Promise.all([fetch(allUrl), fetch(dayUrl)]);
+          if (!allRes.ok) throw new Error(`HTTP ${allRes.status}`);
+          const allData = await allRes.json();
+          const dayData = dayRes.ok ? await dayRes.json() : null;
+
+          kpiVisitsAll.textContent = String(allData.count || "0");
+          kpiVisitsAllSub.textContent = `Live · ${site}.goatcounter.com`;
+          kpiVisits24h.textContent = dayData ? String(dayData.count || "0") : "—";
+          kpiVisits24hSub.textContent = `Since ${yesterday}`;
+
+          visitsStatusEl.textContent = "Visits Live";
+          visitsStatusEl.className = "card-status card-status--live";
+        } catch (err) {
+          kpiVisitsAll.textContent = "Setup";
+          kpiVisitsAllSub.textContent = `Activate ${site}.goatcounter.com`;
+          kpiVisits24h.textContent = "Setup";
+          kpiVisits24hSub.textContent = "Pending public counter";
+          visitsStatusEl.textContent = "Setup Needed";
+          visitsStatusEl.className = "card-status card-status--dev";
+        }
+      }
+
+      async function refreshAllStats() {
+        statsUpdatedEl.textContent = "Refreshing live stats…";
+        await Promise.all([loadGitHubReleaseStats(), loadGoatCounterStats()]);
+        statsUpdatedEl.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+      }
+
+      if (gcForm && gcSiteInput) {
+        gcForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = gcSiteInput.value.trim().replace(/[^a-z0-9-]/gi, "");
+          if (!val) return;
+          try { localStorage.setItem(GC_STORAGE_KEY, val); } catch (err) {}
+          loadGoatCounterStats();
+        });
+      }
+
+      document.getElementById("btn-refresh-stats").addEventListener("click", refreshAllStats);
+      refreshAllStats();
     })();
   </script>
 </body>

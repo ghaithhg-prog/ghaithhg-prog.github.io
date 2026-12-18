@@ -268,6 +268,9 @@
   const heroSearchInput = $("#hero-search");
   const heroSearchClear = $("#hero-search-clear");
   const heroSearchHint = $("#hero-search-hint");
+  const navSearchForm = $("#nav-search-form");
+  const navSearchInput = $("#nav-search");
+  const navSearchClear = $("#nav-search-clear");
   const projectsSection = $("#projects");
   const statusEl = $("#projects-status");
   const emptyState = $("#projects-empty");
@@ -364,6 +367,7 @@
     if (searchClear) searchClear.hidden = rawQuery.length === 0;
     if (searchBox) searchBox.classList.toggle("has-query", rawQuery.length > 0);
     if (heroSearchClear) heroSearchClear.hidden = rawQuery.length === 0;
+    if (navSearchClear) navSearchClear.hidden = rawQuery.length === 0;
     if (heroSearchHint) {
       heroSearchHint.hidden = rawQuery.length === 0;
       if (rawQuery.length > 0) {
@@ -423,6 +427,7 @@
     searchQuery = value;
     if (searchInput && source !== searchInput) searchInput.value = value;
     if (heroSearchInput && source !== heroSearchInput) heroSearchInput.value = value;
+    if (navSearchInput && source !== navSearchInput) navSearchInput.value = value;
     applyProjectsFilter();
   }
 
@@ -431,37 +436,43 @@
     projectsSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
 
-  if (searchInput) {
-    searchInput.addEventListener("input", () => {
-      setSearchQuery(searchInput.value, searchInput);
+  function wireSearchInput(inputEl, clearEl, onInputExtra) {
+    if (!inputEl) return;
+    inputEl.addEventListener("input", () => {
+      setSearchQuery(inputEl.value, inputEl);
+      if (onInputExtra) onInputExtra(inputEl.value);
     });
-
-    searchInput.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        if (searchInput.value) {
-          setSearchQuery("", null);
-        } else {
-          searchInput.blur();
-        }
+    inputEl.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (inputEl.value) {
+        setSearchQuery("", null);
+      } else {
+        inputEl.blur();
       }
     });
+    if (clearEl) {
+      clearEl.addEventListener("mousedown", (event) => {
+        // Prevent input blur before click registers (important when input width transitions on focus)
+        event.preventDefault();
+      });
+      clearEl.addEventListener("click", () => {
+        setSearchQuery("", null);
+        inputEl.focus();
+      });
+    }
   }
 
-  if (heroSearchInput) {
-    heroSearchInput.addEventListener("input", () => {
-      setSearchQuery(heroSearchInput.value, heroSearchInput);
-    });
-
-    heroSearchInput.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        if (heroSearchInput.value) {
-          setSearchQuery("", null);
-        } else {
-          heroSearchInput.blur();
-        }
+  wireSearchInput(searchInput, searchClear);
+  wireSearchInput(heroSearchInput, heroSearchClear);
+  wireSearchInput(navSearchInput, navSearchClear, (val) => {
+    const mobileDrawerOpen = $("#primary-nav")?.classList.contains("is-open");
+    if (!mobileDrawerOpen && val.trim() && projectsSection) {
+      const topThreshold = projectsSection.getBoundingClientRect().top;
+      if (topThreshold > window.innerHeight * 0.45) {
+        scrollToProjects();
       }
-    });
-  }
+    }
+  });
 
   if (heroSearchForm) {
     heroSearchForm.addEventListener("submit", (event) => {
@@ -471,17 +482,20 @@
     });
   }
 
-  if (searchClear && searchInput) {
-    searchClear.addEventListener("click", () => {
-      setSearchQuery("", null);
-      searchInput.focus();
-    });
-  }
-
-  if (heroSearchClear && heroSearchInput) {
-    heroSearchClear.addEventListener("click", () => {
-      setSearchQuery("", null);
-      heroSearchInput.focus();
+  if (navSearchForm) {
+    navSearchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (navSearchInput) setSearchQuery(navSearchInput.value, navSearchInput);
+      const mobileNav = $("#primary-nav");
+      const toggleBtn = $("#nav-toggle");
+      if (mobileNav && mobileNav.classList.contains("is-open")) {
+        mobileNav.classList.remove("is-open");
+        if (toggleBtn) {
+          toggleBtn.setAttribute("aria-expanded", "false");
+          toggleBtn.setAttribute("aria-label", "Open menu");
+        }
+      }
+      scrollToProjects();
     });
   }
 

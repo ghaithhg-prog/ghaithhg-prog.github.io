@@ -115,6 +115,24 @@
         <a href="#projects" class="nav-link nav-quick" data-quick-filter="apps">Software</a>
         <a href="#projects" class="nav-link nav-quick" data-quick-filter="media">Web</a>
         <a href="#contact" class="nav-link">Contact</a>
+        <form class="nav-search" id="nav-search-form" role="search" aria-label="Navbar quick search">
+          <svg class="nav-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="nav-search"
+            class="nav-search-input"
+            placeholder="Search..."
+            aria-label="Search projects from navbar"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button type="button" class="nav-search-clear" id="nav-search-clear" aria-label="Clear navbar search" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </form>
         <button type="button" class="nav-theme-item" data-theme-toggle aria-label="Toggle light or dark mode" aria-pressed="false">
           <span class="nav-theme-label">Theme</span>
           <span class="nav-theme-pill" data-theme-label>Dark</span>
@@ -145,74 +163,85 @@
     <section class="hero" id="home">
       <canvas class="particles" id="particles" aria-hidden="true"></canvas>
       <div class="container hero-inner">
-        <p class="hero-eyebrow reveal">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          Available for game &amp; software projects
-        </p>
+        <div class="hero-main">
+          <p class="hero-eyebrow reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Available for game &amp; software projects
+          </p>
 
-        <h1 class="hero-title reveal">
-          Mohamed Ghaith <span class="grad-text">Guirat</span>
-        </h1>
+          <h1 class="hero-title reveal">
+            Mohamed Ghaith <span class="grad-text">Guirat</span>
+          </h1>
 
-        <p class="hero-role reveal">
-          Game Developer <span class="sep">•</span> Software Engineer <span class="sep">•</span> Full-Stack Web Creator
-        </p>
+          <p class="hero-role reveal">
+            Game Developer <span class="sep">•</span> Software Engineer <span class="sep">•</span> Full-Stack Web Creator
+          </p>
 
-        <p class="hero-desc reveal">
-          I build immersive <strong>Unity</strong> games, reliable software and complete web platforms.
-          Game development is my core craft — backed by strong engineering, AI automation and
-          full-stack delivery from first prototype to shipped product.
-        </p>
+          <p class="hero-desc reveal">
+            I build immersive <strong>Unity</strong> games, reliable software and complete web platforms.
+            Game development is my core craft — backed by strong engineering, AI automation and
+            full-stack delivery from first prototype to shipped product.
+          </p>
 
-        <form class="hero-search reveal" id="hero-search-form" role="search" aria-label="Quick project search">
-          <div class="hero-search-field">
-            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <input
-              type="search"
-              id="hero-search"
-              class="hero-search-input"
-              placeholder="Search games, apps, or tech (e.g. Unity, WebGL, PHP, AI)..."
-              aria-label="Instant search across all games, apps, and services"
-              autocomplete="off"
-              spellcheck="false"
-            >
-            <button type="button" class="search-clear" id="hero-search-clear" aria-label="Clear search" hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-            <button type="submit" class="btn btn-primary hero-search-btn">Search</button>
-          </div>
-          <div class="hero-search-meta">
-            <div class="hero-search-tags" aria-label="Popular search keywords">
-              <span>Try:</span>
-              <button type="button" class="quick-tag" data-search-term="Unity">Unity</button>
-              <button type="button" class="quick-tag" data-search-term="WebGL">WebGL</button>
-              <button type="button" class="quick-tag" data-search-term="PHP">PHP</button>
-              <button type="button" class="quick-tag" data-search-term="AI">AI</button>
+          <form class="hero-search reveal" id="hero-search-form" role="search" aria-label="Quick project search">
+            <div class="hero-search-field">
+              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input
+                type="search"
+                id="hero-search"
+                class="hero-search-input"
+                placeholder="Search games, apps, or tech (e.g. Unity, WebGL, PHP, AI)..."
+                aria-label="Instant search across all games, apps, and services"
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <button type="button" class="search-clear" id="hero-search-clear" aria-label="Clear search" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+              <button type="submit" class="btn btn-primary hero-search-btn">Search</button>
             </div>
-            <a href="#projects" class="hero-search-hint" id="hero-search-hint" hidden></a>
-          </div>
-        </form>
+            <div class="hero-search-meta">
+              <div class="hero-search-tags" aria-label="Popular search keywords">
+                <span>Try:</span>
+                <button type="button" class="quick-tag" data-search-term="Unity">Unity</button>
+                <button type="button" class="quick-tag" data-search-term="WebGL">WebGL</button>
+                <button type="button" class="quick-tag" data-search-term="PHP">PHP</button>
+                <button type="button" class="quick-tag" data-search-term="AI">AI</button>
+              </div>
+              <a href="#projects" class="hero-search-hint" id="hero-search-hint" hidden></a>
+            </div>
+          </form>
 
-        <div class="hero-actions reveal">
-          <a href="#projects" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            Explore Projects
-          </a>
-          <a href="#contact" class="btn btn-ghost">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 6 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            Get in Touch
-          </a>
+          <div class="hero-actions reveal">
+            <a href="#projects" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Explore Projects
+            </a>
+            <a href="#contact" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 6 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              Get in Touch
+            </a>
+          </div>
         </div>
 
-        <ul class="stats reveal" aria-label="Quick facts">
-          <li><strong data-count="11">11</strong><span>Projects Shipped</span></li>
-          <li><strong data-count="4">4</strong><span>Core Disciplines</span></li>
-          <li><strong>Unity</strong><span>Primary Engine</span></li>
-          <li><strong>C# · PHP · JS</strong><span>Daily Stack</span></li>
-        </ul>
+        <aside class="hero-aside reveal" aria-label="Portfolio highlights">
+          <div class="hero-panel glass">
+            <div class="hero-panel-head">
+              <span class="section-kicker">At a Glance</span>
+              <span class="card-status card-status--live">Shipping</span>
+            </div>
+            <ul class="stats" aria-label="Quick facts">
+              <li><strong data-count="11">11</strong><span>Projects Shipped</span></li>
+              <li><strong data-count="4">4</strong><span>Core Disciplines</span></li>
+              <li><strong>Unity</strong><span>Primary Engine</span></li>
+              <li><strong>C# · PHP · JS</strong><span>Daily Stack</span></li>
+            </ul>
+            <p class="hero-panel-note">WebGL playable builds, Android APKs, Windows packages, and full-stack web demos ready to explore below.</p>
+          </div>
+        </aside>
       </div>
 
       <a class="scroll-cue" href="#services" aria-label="Scroll to services">
@@ -749,5 +778,19 @@
   </button>
 
   <script src="app.js"></script>
+  <script>
+    (function () {
+      if (location.protocol !== "https:" && location.protocol !== "http:") return;
+      if (location.hostname === "127.0.0.1" || location.hostname === "localhost") return;
+      var site = "ghaithhg-prog";
+      try { site = localStorage.getItem("mgg-goatcounter-site") || site; } catch (e) {}
+      if (!/^[a-z0-9-]+$/i.test(site)) return;
+      var s = document.createElement("script");
+      s.async = true;
+      s.setAttribute("data-goatcounter", "https://" + site + ".goatcounter.com/count");
+      s.src = "//gc.zgo.at/count.js";
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>
