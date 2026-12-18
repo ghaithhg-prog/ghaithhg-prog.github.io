@@ -171,59 +171,214 @@
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ------------------------------------------------------------- filtering */
+  /* ------------------------------------------------ filtering + live search */
 
   const grid = $("#projects-grid");
   const cards = $$(".project-card", grid);
   const filters = $$(".filter");
+  const searchInput = $("#project-search");
+  const searchBox = searchInput ? searchInput.closest(".search-box") : null;
+  const searchClear = $("#search-clear");
+  const statusEl = $("#projects-status");
   const emptyState = $("#projects-empty");
+  const emptyDesc = $("#projects-empty-desc");
+  const emptyClear = $("#empty-clear");
 
-  function matches(card, filter) {
+  let activeFilter = "all";
+  let searchQuery = "";
+
+  const FILTER_LABELS = {
+    all: "All",
+    games: "Games",
+    apps: "Apps & Tools",
+    media: "Web & Media"
+  };
+
+  // Precompute searchable text per card (title, description, tags, platforms, metadata)
+  const cardIndex = new Map();
+  cards.forEach((card) => {
+    const id = card.dataset.project;
+    const project = PROJECTS[id] || {};
+    const parts = [
+      $("h3", card)?.textContent || "",
+      $("p", card)?.textContent || "",
+      $(".card-cat", card)?.textContent || "",
+      card.dataset.tags || "",
+      card.dataset.categories || "",
+      ...$$(".pbadge", card).map((el) => el.textContent),
+      ...$$(".card-tags li", card).map((el) => el.textContent),
+      ...$$(".chip", card).map((el) => el.textContent),
+      project.info || "",
+      ...(project.architecture || []),
+      ...(project.details || [])
+    ];
+    cardIndex.set(card, parts.join(" ").toLowerCase());
+  });
+
+  function matchesCategory(card, filter) {
     if (filter === "all") return true;
     const categories = (card.dataset.categories || "").split(/\s+/).filter(Boolean);
     return categories.includes(filter);
   }
 
-  function applyFilter(filter) {
+  function matchesSearch(card, tokens) {
+    if (!tokens.length) return true;
+    const haystack = cardIndex.get(card) || "";
+    return tokens.every((token) => haystack.includes(token));
+  }
+
+  function updateCounts(tokens) {
+    const counts = { all: 0, games: 0, apps: 0, media: 0 };
+    cards.forEach((card) => {
+      if (!matchesSearch(card, tokens)) return;
+      counts.all++;
+      const categories = (card.dataset.categories || "").split(/\s+/).filter(Boolean);
+      categories.forEach((cat) => {
+        if (Object.prototype.hasOwnProperty.call(counts, cat)) counts[cat]++;
+      });
+    });
+
+    Object.entries(counts).forEach(([key, count]) => {
+      const badge = $(`[data-count-for="${key}"]`);
+      if (badge) badge.textContent = String(count);
+    });
+  }
+
+  function applyProjectsFilter() {
+    const rawQuery = searchQuery.trim();
+    const tokens = rawQuery ? rawQuery.toLowerCase().split(/\s+/).filter(Boolean) : [];
     let visible = 0;
 
     cards.forEach((card) => {
-      const show = matches(card, filter);
+      const wasHidden = card.classList.contains("is-hidden");
+      const show = matchesCategory(card, activeFilter) && matchesSearch(card, tokens);
       if (show) visible++;
 
       if (show) {
         card.classList.remove("is-hidden");
         card.removeAttribute("aria-hidden");
-        // retrigger a subtle entrance
-        card.style.animation = "none";
-        void card.offsetWidth;
-        card.style.animation = "";
+        card.classList.add("is-visible");
+        if (wasHidden && !reduceMotion) {
+          card.style.animation = "none";
+          void card.offsetWidth;
+          card.style.animation = "";
+        }
       } else {
         card.classList.add("is-hidden");
         card.setAttribute("aria-hidden", "true");
       }
     });
 
-    if (emptyState) emptyState.hidden = visible !== 0;
+    updateCounts(tokens);
+
+    if (searchClear) searchClear.hidden = rawQuery.length === 0;
+    if (searchBox) searchBox.classList.toggle("has-query", rawQuery.length > 0);
+
+    if (statusEl) {
+      if (rawQuery && activeFilter !== "all") {
+        statusEl.innerHTML = `Showing <strong>${visible}</strong> of ${cards.length} projects in <strong>${FILTER_LABELS[activeFilter]}</strong>`;
+      } else if (rawQuery) {
+        statusEl.innerHTML = `Showing <strong>${visible}</strong> of ${cards.length} matching projects`;
+      } else if (activeFilter !== "all") {
+        statusEl.innerHTML = `Showing <strong>${visible}</strong> projects in <strong>${FILTER_LABELS[activeFilter]}</strong>`;
+      } else {
+        statusEl.innerHTML = `Showing <strong>${visible}</strong> of <span>${cards.length}</span> projects`;
+      }
+    }
+
+    if (emptyState) {
+      emptyState.hidden = visible !== 0;
+      if (visible === 0 && emptyDesc) {
+        if (rawQuery && activeFilter !== "all") {
+          emptyDesc.textContent = `No projects in "${FILTER_LABELS[activeFilter]}" matched "${rawQuery}".`;
+        } else if (rawQuery) {
+          emptyDesc.textContent = `No projects matched "${rawQuery}". Try another name, tag, or tech stack.`;
+        } else {
+          emptyDesc.textContent = `No projects found in "${FILTER_LABELS[activeFilter]}".`;
+        }
+      }
+      if (emptyClear) {
+        emptyClear.textContent = rawQuery && activeFilter !== "all"
+          ? "Reset search & filters"
+          : rawQuery
+            ? "Clear search"
+            : "Show all projects";
+      }
+    }
 
     filters.forEach((btn) => {
-      const active = btn.dataset.filter === filter;
+      const active = btn.dataset.filter === activeFilter;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", String(active));
     });
   }
 
   filters.forEach((btn) => {
-    btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
-  });
-
-  // Quick filters in the top navigation: the anchor href (#projects) handles
-  // the smooth scroll, this only activates the matching filter tab.
-  $$("[data-quick-filter]").forEach((link) => {
-    link.addEventListener("click", () => {
-      applyFilter(link.dataset.quickFilter);
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter || "all";
+      applyProjectsFilter();
     });
   });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      applyProjectsFilter();
+    });
+
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        if (searchInput.value) {
+          searchInput.value = "";
+          searchQuery = "";
+          applyProjectsFilter();
+        } else {
+          searchInput.blur();
+        }
+      }
+    });
+  }
+
+  if (searchClear && searchInput) {
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      applyProjectsFilter();
+      searchInput.focus();
+    });
+  }
+
+  if (emptyClear) {
+    emptyClear.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      searchQuery = "";
+      activeFilter = "all";
+      applyProjectsFilter();
+      if (searchInput) searchInput.focus();
+    });
+  }
+
+  // Quick filters in the top navigation: the anchor href (#projects) handles
+  // the smooth scroll, this activates the matching filter tab seamlessly.
+  $$("[data-quick-filter]").forEach((link) => {
+    link.addEventListener("click", () => {
+      activeFilter = link.dataset.quickFilter || "all";
+      applyProjectsFilter();
+    });
+  });
+
+  // "/" shortcut to jump to project search
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || document.activeElement?.isContentEditable) return;
+    if (!searchInput || modal.classList.contains("is-open")) return;
+    event.preventDefault();
+    searchInput.focus({ preventScroll: true });
+    searchInput.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  });
+
+  applyProjectsFilter();
 
   /* ----------------------------------------------------------------- modal */
 
@@ -361,6 +516,12 @@
     header.classList.toggle("is-scrolled", window.scrollY > 12);
   }
 
+  function closeMobileNav() {
+    nav.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "Open menu");
+  }
+
   navToggle.addEventListener("click", () => {
     const open = nav.classList.toggle("is-open");
     navToggle.setAttribute("aria-expanded", String(open));
@@ -368,10 +529,19 @@
   });
 
   navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      navToggle.setAttribute("aria-expanded", "false");
-    });
+    link.addEventListener("click", closeMobileNav);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!nav.classList.contains("is-open")) return;
+    if (!header.contains(event.target)) closeMobileNav();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("is-open") && !modal.classList.contains("is-open")) {
+      closeMobileNav();
+      navToggle.focus();
+    }
   });
 
   // scroll-spy

@@ -27,12 +27,33 @@
   <!-- ============================ HEADER ============================ -->
   <header class="site-header" id="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="MGG — home">
-        <span class="brand-logo-wrap">
-          <img src="assets/logo.png" alt="MGG logo" class="brand-logo" width="44" height="44">
+      <a class="brand" href="#home" aria-label="MGG — Mohamed Ghaith Guirat home">
+        <span class="brand-logo-wrap" aria-hidden="true">
+          <svg class="brand-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mgg-grad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f0ff"/>
+                <stop offset="55%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+              <linearGradient id="mgg-fill" x1="10" y1="8" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 3.5 41.5 13.5v21L24 44.5 6.5 34.5v-21L24 3.5Z" fill="url(#mgg-fill)" stroke="url(#mgg-grad)" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 7.5 38 15.5v17L24 40.5 10 32.5v-17L24 7.5Z" stroke="#94a3b8" stroke-opacity="0.2" stroke-width="1"/>
+            <path d="M14.5 31V17.5l9.5 8.5 9.5-8.5V31" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14.5 31V17.5l9.5 8.5 9.5-8.5V31" stroke="url(#mgg-grad)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+            <circle cx="24" cy="3.5" r="1.6" fill="#00f0ff"/>
+            <circle cx="24" cy="44.5" r="1.6" fill="#8b5cf6"/>
+          </svg>
         </span>
         <span class="brand-text">
-          <strong>MGG</strong>
+          <span class="brand-title">
+            <strong>MGG</strong>
+            <span class="brand-dot" aria-hidden="true"></span>
+          </span>
           <small>Mohamed Ghaith Guirat</small>
         </span>
       </a>
@@ -170,20 +191,46 @@
         <div class="section-head reveal">
           <span class="section-kicker">Selected Work</span>
           <h2 class="section-title">Projects &amp; <span class="grad-text">Experiments</span></h2>
-          <p class="section-sub">Games first, then apps, tools and web platforms. Use the filters to explore by category.</p>
+          <p class="section-sub">Games first, then apps, tools and web platforms. Filter by category or search instantly by name, description, or tech stack.</p>
         </div>
 
-        <div class="filters reveal" role="tablist" aria-label="Project filters">
-          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="filter" data-filter="games" role="tab" aria-selected="false">Games</button>
-          <button class="filter" data-filter="apps" role="tab" aria-selected="false">Apps &amp; Tools</button>
-          <button class="filter" data-filter="media" role="tab" aria-selected="false">Web &amp; Media</button>
+        <div class="projects-toolbar reveal">
+          <div class="filters" role="tablist" aria-label="Project filters">
+            <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count" data-count-for="all">11</span></button>
+            <button class="filter" data-filter="games" role="tab" aria-selected="false">Games <span class="filter-count" data-count-for="games">7</span></button>
+            <button class="filter" data-filter="apps" role="tab" aria-selected="false">Apps &amp; Tools <span class="filter-count" data-count-for="apps">4</span></button>
+            <button class="filter" data-filter="media" role="tab" aria-selected="false">Web &amp; Media <span class="filter-count" data-count-for="media">2</span></button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="project-search"
+              class="search-input"
+              placeholder="Search name, tech stack, or tag..."
+              aria-label="Search projects by name, description, or tech stack"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+            <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-status" id="projects-status" aria-live="polite">
+          Showing <strong id="projects-visible-count">11</strong> of <span id="projects-total-count">11</span> projects
         </div>
 
         <div class="projects-grid" id="projects-grid">
 
           <!-- MASAR -->
-          <article class="project-card glass reveal" data-categories="games" data-project="masar">
+          <article class="project-card glass reveal" data-categories="games" data-project="masar" data-tags="Unity C# 3D Open World Historical Heritage Adventure WebGL Android Windows">
             <div class="card-visual" style="--c1:#00f0ff;--c2:#8b5cf6">
               <span class="card-mark">M</span>
               <div class="card-platforms">
@@ -193,9 +240,15 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="card-cat">Game</span></div>
+              <div class="card-top">
+                <span class="card-cat">Game</span>
+                <span class="card-status card-status--live">Playable</span>
+              </div>
               <h3>MASAR</h3>
               <p>Historical paths &amp; open-world adventure through heritage-inspired landscapes.</p>
+              <ul class="card-tags" aria-label="Tech stack">
+                <li>Unity</li><li>C#</li><li>3D</li><li>Open World</li>
+              </ul>
               <div class="card-actions">
                 <button class="chip" data-platform="webgl">Play WebGL</button>
                 <button class="chip" data-platform="apk">Android APK</button>
@@ -205,7 +258,7 @@
           </article>
 
           <!-- Love Quest -->
-          <article class="project-card glass reveal" data-categories="games" data-project="lovequest">
+          <article class="project-card glass reveal" data-categories="games" data-project="lovequest" data-tags="Unity C# 3D Puzzle Adventure Story Stylized WebGL Android Windows">
             <div class="card-visual" style="--c1:#ff4d8d;--c2:#8b5cf6">
               <span class="card-mark">LQ</span>
               <div class="card-platforms">
@@ -215,9 +268,15 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="card-cat">Game</span></div>
+              <div class="card-top">
+                <span class="card-cat">Game</span>
+                <span class="card-status card-status--live">Playable</span>
+              </div>
               <h3>Love Quest</h3>
               <p>Interactive 3D puzzle-adventure with story-driven levels and stylized characters.</p>
+              <ul class="card-tags" aria-label="Tech stack">
+                <li>Unity</li><li>C#</li><li>3D Puzzle</li><li>Story</li>
+              </ul>
               <div class="card-actions">
                 <button class="chip" data-platform="webgl">Play WebGL</button>
                 <button class="chip" data-platform="apk">Android APK</button>
@@ -227,7 +286,7 @@
           </article>
 
           <!-- Maqamat Islands -->
-          <article class="project-card glass reveal" data-categories="games" data-project="maqamat">
+          <article class="project-card glass reveal" data-categories="games" data-project="maqamat" data-tags="Unity C# Platformer Heritage Arabic Music Maqamat Adventure">
             <div class="card-visual" style="--c1:#22d3a7;--c2:#00f0ff">
               <span class="card-mark">MI</span>
               <div class="card-platforms">
@@ -237,9 +296,15 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="card-cat">Game</span></div>
+              <div class="card-top">
+                <span class="card-cat">Game</span>
+                <span class="card-status card-status--dev">In Dev</span>
+              </div>
               <h3>Maqamat Islands</h3>
               <p>Heritage exploration and platforming adventure built around Arabic music modes.</p>
+              <ul class="card-tags" aria-label="Tech stack">
+                <li>Unity</li><li>C#</li><li>Platformer</li><li>Music</li>
+              </ul>
               <div class="card-actions">
                 <button class="chip" data-platform="webgl">Play WebGL</button>
                 <button class="chip" data-platform="apk">Android APK</button>
@@ -249,7 +314,7 @@
           </article>
 
           <!-- BeanstalkWar -->
-          <article class="project-card glass reveal" data-categories="games" data-project="beanstalk">
+          <article class="project-card glass reveal" data-categories="games" data-project="beanstalk" data-tags="Unity C# Strategy Combat Art Revamp Stylized">
             <div class="card-visual" style="--c1:#84cc16;--c2:#00f0ff">
               <span class="card-mark">BW</span>
               <div class="card-platforms">
@@ -259,9 +324,15 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="card-cat">Game</span></div>
+              <div class="card-top">
+                <span class="card-cat">Game</span>
+                <span class="card-status card-status--dev">In Dev</span>
+              </div>
               <h3>BeanstalkWar — Art Revamp</h3>
               <p>Reimagined art &amp; strategy game with a full visual overhaul and reworked combat.</p>
+              <ul class="card-tags" aria-label="Tech stack">
+                <li>Unity</li><li>C#</li><li>Strategy</li><li>Art Revamp</li>
+              </ul>
               <div class="card-actions">
                 <button class="chip" data-platform="webgl">Play WebGL</button>
                 <button class="chip" data-platform="apk">Android APK</button>
@@ -271,7 +342,7 @@
           </article>
 
           <!-- Crazy Chess -->
-          <article class="project-card glass reveal" data-categories="games" data-project="crazychess">
+          <article class="project-card glass reveal" data-categories="games" data-project="crazychess" data-tags="Unity C# Chess Strategy Board Game WebGL Android Windows">
             <div class="card-visual" style="--c1:#f59e0b;--c2:#8b5cf6">
               <span class="card-mark">CC</span>
               <div class="card-platforms">
@@ -281,9 +352,15 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="card-cat">Game</span></div>
+              <div class="card-top">
+                <span class="card-cat">Game</span>
+                <span class="card-status card-status--live">Playable</span>
+              </div>
               <h3>Crazy Chess</h3>
               <p>Unconventional chaotic chess strategy where the classic rules are pushed to their limits.</p>
+              <ul class="card-tags" aria-label="Tech stack">
+                <li>Unity</li><li>C#</li><li>Strategy</li><li>Chess</li>
+              </ul>
               <div class="card-actions">
                 <button class="chip" data-platform="webgl">Play WebGL</button>
                 <button class="chip" data-platform="apk">Android APK</button>
@@ -293,7 +370,7 @@
           </article>
 
           <!-- DigestiveQuest (dual) -->
-          <article class="project-card glass reveal" data-categories="games apps" data-project="digestive">
+          <article class="project-card glass reveal" data-categories="games apps" data-project="digestive" data-tags="Unity C# Educational Science Biology Interactive Game App">
             <div class="card-visual" style="--c1:#f472b6;--c2:#00f0ff">
               <span class="card-mark">DQ</span>
               <div class="card-platforms">
@@ -303,9 +380,15 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="card-cat">Game · App</span></div>
+              <div class="card-top">
+                <span class="card-cat">Game · App</span>
+                <span class="card-status card-status--dev">In Dev</span>
+              </div>
               <h3>DigestiveQuest</h3>
               <p>Interactive educational science game &amp; app exploring the human digestive system.</p>
+              <ul class="card-tags" aria-label="Tech stack">
+                <li>Unity</li><li>C#</li><li>Education</li><li>Science</li>
+              </ul>
               <div class="card-actions">
                 <button class="chip" data-platform="webgl">Play WebGL</button>
                 <button class="chip" data-platform="apk">Android APK</button>
@@ -315,7 +398,7 @@
           </article>
 
           <!-- Rawdat Al Quran (dual) -->
-          <article class="project-card glass reveal" data-categories="games apps" data-project="quran">
+          <article class="project-card glass reveal" data-categories="games apps" data-project="quran" data-tags="Unity C# Educational Islamic Arabic Children Learning Interactive Game App">
             <div class="card-visual" style="--c1:#34d399;--c2:#8b5cf6">
               <span class="card-mark">RQ</span>
               <div class="card-platforms">
@@ -325,9 +408,15 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="card-cat">Game · App</span></div>
+              <div class="card-top">
+                <span class="card-cat">Game · App</span>
+                <span class="card-status card-status--dev">In Dev</span>
+              </div>
               <h3>Rawdat Al Quran <span class="ar">روضة القرآن الكريم</span></h3>
               <p>Interactive Islamic educational game &amp; app for children — learning through play.</p>
+              <ul class="card-tags" aria-label="Tech stack">
+                <li>Unity</li><li>Education</li><li>Arabic</li><li>Kids</li>
+              </ul>
               <div class="card-actions">
                 <button class="chip" data-platform="web">Web Version</button>
                 <button class="chip" data-platform="apk">Android APK</button>
@@ -337,7 +426,7 @@
           </article>
 
           <!-- AI Game Studio -->
-          <article class="project-card glass reveal" data-categories="apps" data-project="aigamestudio">
+          <article class="project-card glass reveal" data-categories="apps" data-project="aigamestudio" data-tags="AI Agents MCP Unity Blender Mixamo URP QA Automation Pipeline Python LLM">
             <div class="card-visual" style="--c1:#8b5cf6;--c2:#00f0ff">
               <span class="card-mark">AI</span>
               <div class="card-platforms">
@@ -345,9 +434,15 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="card-cat">App · Tool</span></div>
+              <div class="card-top">
+                <span class="card-cat">App · Tool</span>
+                <span class="card-status card-status--suite">Architecture</span>
+              </div>
               <h3>AI Game Studio</h3>
               <p>Agentic AI suite with specialized agents, skills and servers for automated game quality &amp; development.</p>
+              <ul class="card-tags" aria-label="Tech stack">
+                <li>Agents</li><li>MCP</li><li>Unity</li><li>Blender</li>
+              </ul>
               <div class="card-actions">
                 <button class="chip" data-platform="architecture">Explore Architecture</button>
                 <button class="chip" data-platform="demo">Demo</button>
@@ -356,7 +451,7 @@
           </article>
 
           <!-- Batteries System -->
-          <article class="project-card glass reveal" data-categories="apps" data-project="batteries">
+          <article class="project-card glass reveal" data-categories="apps" data-project="batteries" data-tags="PHP JavaScript HTML CSS JSON Admin Panel E-commerce WhatsApp Car Delivery Web">
             <div class="card-visual" style="--c1:#fbbf24;--c2:#22d3a7">
               <span class="card-mark">BT</span>
               <div class="card-platforms">
@@ -364,9 +459,15 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="card-cat">App · Web</span></div>
+              <div class="card-top">
+                <span class="card-cat">App · Web</span>
+                <span class="card-status card-status--live">Live Demo</span>
+              </div>
               <h3>Batteries System — go-batterie-php</h3>
               <p>Web platform for mobile battery sales with a car-delivery service — catalog, vehicle search and WhatsApp ordering, backed by a PHP admin panel.</p>
+              <ul class="card-tags" aria-label="Tech stack">
+                <li>PHP</li><li>JavaScript</li><li>JSON</li><li>Admin Panel</li>
+              </ul>
               <div class="card-actions">
                 <button class="chip" data-platform="web">Live Preview</button>
                 <button class="chip" data-platform="details">Details</button>
@@ -375,7 +476,7 @@
           </article>
 
           <!-- Marwen Oueslati Photography -->
-          <article class="project-card glass reveal" data-categories="media" data-project="marwen">
+          <article class="project-card glass reveal" data-categories="media" data-project="marwen" data-tags="PHP JavaScript HTML CSS JSON Portfolio Photography Booking Admin Panel Web Media">
             <div class="card-visual" style="--c1:#e879f9;--c2:#00f0ff">
               <span class="card-mark">MO</span>
               <div class="card-platforms">
@@ -383,9 +484,15 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="card-cat">Web · Media</span></div>
+              <div class="card-top">
+                <span class="card-cat">Web · Media</span>
+                <span class="card-status card-status--live">Live Demo</span>
+              </div>
               <h3>Marwen Oueslati Photography</h3>
               <p>Promotional photography portfolio and booking showcase — galleries, films and inquiry form, with a PHP/JSON backend and admin panel.</p>
+              <ul class="card-tags" aria-label="Tech stack">
+                <li>PHP</li><li>JavaScript</li><li>JSON</li><li>Portfolio</li>
+              </ul>
               <div class="card-actions">
                 <button class="chip" data-platform="web">Live Demo</button>
               </div>
@@ -393,7 +500,7 @@
           </article>
 
           <!-- Friends of the Magical Tree -->
-          <article class="project-card glass reveal" data-categories="media" data-project="friends">
+          <article class="project-card glass reveal" data-categories="media" data-project="friends" data-tags="YouTube Animation Storytelling Video Series GEO Animation World Media">
             <div class="card-visual" style="--c1:#22d3a7;--c2:#84cc16">
               <span class="card-mark">FT</span>
               <div class="card-platforms">
@@ -401,9 +508,15 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="card-cat">Media</span></div>
+              <div class="card-top">
+                <span class="card-cat">Media</span>
+                <span class="card-status card-status--live">Series</span>
+              </div>
               <h3>Friends of the Magical Tree (GEO Animation World)</h3>
               <p>Creative YouTube video series &amp; storytelling channel with original animated content on GEO Animation World.</p>
+              <ul class="card-tags" aria-label="Tech stack">
+                <li>YouTube</li><li>Animation</li><li>Storytelling</li>
+              </ul>
               <div class="card-actions">
                 <button class="chip" data-platform="youtube">Watch on YouTube</button>
               </div>
@@ -412,7 +525,14 @@
 
         </div>
 
-        <p class="projects-empty" id="projects-empty" hidden>No projects in this category yet.</p>
+        <div class="projects-empty glass" id="projects-empty" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5M8.5 11h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3>No matching projects found</h3>
+          <p id="projects-empty-desc">No projects match your current search or category filter.</p>
+          <button type="button" class="btn btn-ghost empty-clear-btn" id="empty-clear">Clear search</button>
+        </div>
       </div>
     </section>
 
@@ -482,7 +602,21 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="brand brand--footer" href="#home">
-        <img src="assets/logo.png" alt="MGG logo" width="32" height="32">
+        <svg class="brand-svg brand-svg--sm" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="mgg-grad-sm" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00f0ff"/>
+              <stop offset="55%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+            <linearGradient id="mgg-fill-sm" x1="10" y1="8" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+            </linearGradient>
+          </defs>
+          <path d="M24 3.5 41.5 13.5v21L24 44.5 6.5 34.5v-21L24 3.5Z" fill="url(#mgg-fill-sm)" stroke="url(#mgg-grad-sm)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M14.5 31V17.5l9.5 8.5 9.5-8.5V31" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
         <span>Mohamed Ghaith Guirat</span>
       </a>
       <nav class="footer-nav" aria-label="Footer navigation">
