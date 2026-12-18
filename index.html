@@ -778,19 +778,6 @@
   </button>
 
   <script src="app.js"></script>
-  <script>
-    (function () {
-      if (location.protocol !== "https:" && location.protocol !== "http:") return;
-      if (location.hostname === "127.0.0.1" || location.hostname === "localhost") return;
-      var site = "ghaithhg-prog";
-      try { site = localStorage.getItem("mgg-goatcounter-site") || site; } catch (e) {}
-      if (!/^[a-z0-9-]+$/i.test(site)) return;
-      var s = document.createElement("script");
-      s.async = true;
-      s.setAttribute("data-goatcounter", "https://" + site + ".goatcounter.com/count");
-      s.src = "//gc.zgo.at/count.js";
-      document.body.appendChild(s);
-    })();
-  </script>
+  <script data-goatcounter="https://ghaithhg-prog.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

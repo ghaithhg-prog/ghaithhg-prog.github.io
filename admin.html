@@ -1361,9 +1361,13 @@ ${chipsHtml}
           visitsStatusEl.className = "card-status card-status--live";
         } catch (err) {
           kpiVisitsAll.textContent = "Setup";
-          kpiVisitsAllSub.textContent = `Activate ${site}.goatcounter.com`;
+          kpiVisitsAllSub.textContent = err.message.includes("403")
+            ? "Enable public counter in GoatCounter Settings"
+            : `Activate ${site}.goatcounter.com`;
           kpiVisits24h.textContent = "Setup";
-          kpiVisits24hSub.textContent = "Pending public counter";
+          kpiVisits24hSub.textContent = err.message.includes("403")
+            ? "Settings → Site → Allow adding visitor counts"
+            : "Pending public counter";
           visitsStatusEl.textContent = "Setup Needed";
           visitsStatusEl.className = "card-status card-status--dev";
         }
