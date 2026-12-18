@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MGG Portfolio Admin — Project Generator</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#090d16" id="meta-theme-color">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-main { padding: 36px 0 80px; }
+    .admin-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .admin-hero h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); letter-spacing: -0.025em; }
+    .admin-hero p { color: var(--text-soft); font-size: 0.94rem; margin-top: 8px; max-width: 640px; }
+    .admin-top-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .admin-panel { padding: 26px; }
+    .admin-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .admin-panel-head h2 { font-size: 1.15rem; }
+
+    .project-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+    .proj-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .proj-pill:hover { border-color: rgba(0, 240, 255, 0.4); color: var(--text); }
+    .proj-pill.is-active {
+      background: linear-gradient(100deg, var(--cyan), var(--violet));
+      border-color: transparent;
+      color: #04121a;
+      font-weight: 700;
+    }
+    [data-theme="light"] .proj-pill { background: rgba(15, 23, 42, 0.04); }
+    [data-theme="light"] .proj-pill.is-active { color: #ffffff; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field--full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+    .field input[type="text"],
+    .field input[type="url"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(9, 13, 22, 0.65);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .field textarea { min-height: 78px; resize: vertical; line-height: 1.5; }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: rgba(0, 240, 255, 0.55);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.12);
+    }
+    [data-theme="light"] .field input[type="text"],
+    [data-theme="light"] .field input[type="url"],
+    [data-theme="light"] .field select,
+    [data-theme="light"] .field textarea {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 0 2px;
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .check-pill input { accent-color: var(--cyan); }
+
+    .color-row { display: flex; align-items: center; gap: 10px; }
+    .color-row input[type="color"] {
+      width: 44px;
+      height: 38px;
+      padding: 2px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: transparent;
+      cursor: pointer;
+    }
+    .cover-row { display: flex; gap: 8px; }
+    .cover-row .btn-mini {
+      flex-shrink: 0;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cover-row .btn-mini:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .admin-sticky { position: sticky; top: calc(var(--header-h) + 20px); display: flex; flex-direction: column; gap: 20px; }
+    .preview-wrap { max-width: 390px; margin-inline: auto; width: 100%; }
+
+    .output-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .out-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-soft);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .out-tab.is-active {
+      background: rgba(0, 240, 255, 0.14);
+      border-color: rgba(0, 240, 255, 0.4);
+      color: var(--cyan);
+    }
+
+    .code-box {
+      width: 100%;
+      min-height: 250px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(5, 8, 15, 0.85);
+      color: #cfe8ff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    [data-theme="light"] .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    .output-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .copy-feedback { font-size: 0.82rem; font-weight: 600; color: var(--green); }
+    .btn-sm { padding: 9px 16px; font-size: 0.84rem; }
+
+    @media (max-width: 980px) {
+      .admin-layout { grid-template-columns: 1fr; }
+      .admin-sticky { position: static; }
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .admin-panel { padding: 20px 16px; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("mgg-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          var meta = document.getElementById("meta-theme-color");
+          if (meta) meta.setAttribute("content", "#f4f7fc");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--violet" aria-hidden="true"></div>
+
+  <header class="site-header is-scrolled">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Back to MGG Portfolio">
+        <span class="brand-logo-wrap" aria-hidden="true">
+          <svg class="brand-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mgg-grad-admin" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f0ff"/>
+                <stop offset="55%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+              <linearGradient id="mgg-fill-admin" x1="10" y1="8" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 3.5 41.5 13.5v21L24 44.5 6.5 34.5v-21L24 3.5Z" fill="url(#mgg-fill-admin)" stroke="url(#mgg-grad-admin)" stroke-width="2" stroke-linejoin="round"/>
+            <path class="brand-svg-m" d="M14.5 31V17.5l9.5 8.5 9.5-8.5V31" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">
+            <strong>MGG ADMIN</strong>
+            <span class="brand-dot" aria-hidden="true"></span>
+          </span>
+          <small>Portfolio Project Generator</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">← Back to Portfolio</a>
+        <button type="button" class="theme-toggle" id="admin-theme-toggle" aria-label="Toggle light or dark mode" aria-pressed="false" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <div class="admin-hero">
+        <div>
+          <span class="section-kicker">Static Content Studio</span>
+          <h1>Manage Portfolio <span class="grad-text">Projects</span></h1>
+          <p>Select any existing project to edit or create a new entry, preview the live 16:9 card, and copy the updated <code>PROJECTS</code> snippet for <code>app.js</code> and card HTML for <code>index.html</code>.</p>
+        </div>
+        <div class="admin-top-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-new-project">+ New Project</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-download-json">Download JSON</button>
+        </div>
+      </div>
+
+      <div class="admin-layout">
+        <!-- Left: Project Selector + Editor Form -->
+        <section class="glass admin-panel" aria-label="Project editor">
+          <div class="admin-panel-head">
+            <h2>1. Choose or Create Project</h2>
+            <span class="card-status card-status--live" id="catalog-count">11 Projects</span>
+          </div>
+
+          <div class="project-pills" id="project-pills" role="list" aria-label="Existing projects"></div>
+
+          <form id="project-form" class="form-grid">
+            <div class="field">
+              <label for="f-id">Project ID (slug)</label>
+              <input type="text" id="f-id" required placeholder="e.g. masar">
+            </div>
+
+            <div class="field">
+              <label for="f-initials">Monogram / Initials</label>
+              <input type="text" id="f-initials" maxlength="4" required placeholder="e.g. M">
+            </div>
+
+            <div class="field">
+              <label for="f-name">Project Title</label>
+              <input type="text" id="f-name" required placeholder="e.g. MASAR">
+            </div>
+
+            <div class="field">
+              <label for="f-ar">Arabic / Secondary Subtitle (optional)</label>
+              <input type="text" id="f-ar" placeholder="e.g. روضة القرآن الكريم">
+            </div>
+
+            <div class="field field--full">
+              <label>Filter Categories</label>
+              <div class="check-row">
+                <label class="check-pill"><input type="checkbox" name="cat" value="games" checked> Games</label>
+                <label class="check-pill"><input type="checkbox" name="cat" value="apps"> Apps &amp; Tools</label>
+                <label class="check-pill"><input type="checkbox" name="cat" value="media"> Web &amp; Media</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-cat-label">Card Category Label</label>
+              <input type="text" id="f-cat-label" placeholder="e.g. Game · App">
+            </div>
+
+            <div class="field">
+              <label for="f-status">Status Badge</label>
+              <select id="f-status">
+                <option value="Playable">Playable (Live)</option>
+                <option value="Live Demo">Live Demo (Live)</option>
+                <option value="Series">Series (Live)</option>
+                <option value="In Dev">In Dev</option>
+                <option value="Architecture">Architecture</option>
+              </select>
+            </div>
+
+            <div class="field field--full">
+              <label for="f-summary">Card Short Description</label>
+              <textarea id="f-summary" placeholder="Short summary displayed on the portfolio card..."></textarea>
+            </div>
+
+            <div class="field field--full">
+              <label for="f-info">Modal Detailed Description</label>
+              <textarea id="f-info" placeholder="Detailed description shown in the platform modal..."></textarea>
+            </div>
+
+            <div class="field field--full">
+              <label for="f-tags">Tags / Tech Stack (comma-separated)</label>
+              <input type="text" id="f-tags" placeholder="Unity, C#, 3D, Open World">
+            </div>
+
+            <div class="field field--full">
+              <label for="f-cover">Cover Image Path (16:9)</label>
+              <div class="cover-row">
+                <input type="text" id="f-cover" placeholder="assets/covers/masar.jpg">
+                <button type="button" class="btn-mini" id="btn-default-cover">Use ID Path</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-c1">Accent Color 1</label>
+              <div class="color-row">
+                <input type="color" id="f-c1" value="#00f0ff">
+                <input type="text" id="f-c1-hex" value="#00f0ff" aria-label="Accent color 1 hex">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-c2">Accent Color 2</label>
+              <div class="color-row">
+                <input type="color" id="f-c2" value="#8b5cf6">
+                <input type="text" id="f-c2-hex" value="#8b5cf6" aria-label="Accent color 2 hex">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-webgl">WebGL URL</label>
+              <input type="text" id="f-webgl" placeholder="play/masar/index.html">
+            </div>
+
+            <div class="field">
+              <label for="f-apk">Android APK URL</label>
+              <input type="text" id="f-apk" placeholder="https://github.com/.../app.apk">
+            </div>
+
+            <div class="field">
+              <label for="f-windows">Windows Build URL</label>
+              <input type="text" id="f-windows" placeholder="https://github.com/.../win.zip">
+            </div>
+
+            <div class="field">
+              <label for="f-web">Web / Live Demo URL</label>
+              <input type="text" id="f-web" placeholder="demos/go-batterie/index.html">
+            </div>
+
+            <div class="field field--full">
+              <label for="f-youtube">YouTube URL</label>
+              <input type="text" id="f-youtube" placeholder="https://www.youtube.com/@...">
+            </div>
+
+            <div class="field field--full">
+              <label for="f-bullets">Architecture / Technical Points (optional, one per line)</label>
+              <textarea id="f-bullets" placeholder="Frontend: semantic HTML, responsive CSS..."></textarea>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right: Live Card Preview + Generated Snippet -->
+        <aside class="admin-sticky">
+          <section class="glass admin-panel" aria-label="Live card preview">
+            <div class="admin-panel-head">
+              <h2>2. Live Card Preview</h2>
+              <span class="card-cat" id="preview-mode-note">16:9 Cover / Monogram</span>
+            </div>
+            <div class="preview-wrap" id="live-preview"></div>
+          </section>
+
+          <section class="glass admin-panel" aria-label="Generated code export">
+            <div class="admin-panel-head">
+              <h2>3. Export Ready-to-Use Code</h2>
+            </div>
+            <div class="output-tabs" role="tablist">
+              <button type="button" class="out-tab is-active" data-out="full-js">Full PROJECTS (app.js)</button>
+              <button type="button" class="out-tab" data-out="single-js">Single Entry (app.js)</button>
+              <button type="button" class="out-tab" data-out="card-html">Card HTML (index.html)</button>
+              <button type="button" class="out-tab" data-out="json">JSON</button>
+            </div>
+            <textarea class="code-box" id="output-code" readonly aria-label="Generated code snippet"></textarea>
+            <div class="output-actions">
+              <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-copy-code">Copy Snippet</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const THEME_KEY = "mgg-theme";
+      const themeBtn = document.getElementById("admin-theme-toggle");
+      const themeMeta = document.getElementById("meta-theme-color");
+
+      function getTheme() {
+        return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      }
+
+      function applyTheme(theme, persist) {
+        const isLight = theme === "light";
+        if (isLight) {
+          document.documentElement.setAttribute("data-theme", "light");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        if (themeMeta) themeMeta.setAttribute("content", isLight ? "#f4f7fc" : "#090d16");
+        if (themeBtn) {
+          themeBtn.setAttribute("aria-pressed", String(isLight));
+          themeBtn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+        }
+        if (persist) {
+          try { localStorage.setItem(THEME_KEY, isLight ? "light" : "dark"); } catch (e) {}
+        }
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => applyTheme(getTheme() === "light" ? "dark" : "light", true));
+      }
+      applyTheme(getTheme(), false);
+
+      const INITIAL_CATALOG = [
+        {
+          id: "masar",
+          name: "MASAR",
+          ar: "",
+          initials: "M",
+          filterCats: ["games"],
+          categories: "Game",
+          status: "Playable",
+          summary: "Historical paths & open-world adventure through heritage-inspired landscapes.",
+          info: "An open-world historical adventure exploring heritage-inspired landscapes, traversal and discovery.",
+          tags: ["Unity", "C#", "3D", "Open World"],
+          cover: "assets/covers/masar.jpg",
+          c1: "#00f0ff",
+          c2: "#8b5cf6",
+          links: {
+            webgl: "play/masar/index.html",
+            apk: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/masar-v1/MASAR.apk",
+            windows: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/masar-v1/MASAR.windows.zip"
+          },
+          bullets: []
+        },
+        {
+          id: "lovequest",
+          name: "Love Quest",
+          ar: "",
+          initials: "LQ",
+          filterCats: ["games"],
+          categories: "Game",
+          status: "Playable",
+          summary: "Interactive 3D puzzle-adventure with story-driven levels and stylized characters.",
+          info: "A stylized 3D puzzle-adventure with story-driven levels, character animation and collectible progression.",
+          tags: ["Unity", "C#", "3D Puzzle", "Story"],
+          cover: "assets/covers/lovequest.jpg",
+          c1: "#ff4d8d",
+          c2: "#8b5cf6",
+          links: {
+            webgl: "play/love-quest/index.html",
+            apk: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/love-quest-v1/LoveQuest.apk",
+            windows: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/love-quest-v1/Love.Quest.Windows.zip"
+          },
+          bullets: []
+        },
+        {
+          id: "maqamat",
+          name: "Maqamat Islands",
+          ar: "",
+          initials: "MI",
+          filterCats: ["games"],
+          categories: "Game",
+          status: "In Dev",
+          summary: "Heritage exploration and platforming adventure built around Arabic music modes.",
+          info: "A heritage exploration and platforming adventure built around Arabic musical modes (maqamat).",
+          tags: ["Unity", "C#", "Platformer", "Music"],
+          cover: "assets/covers/maqamat.jpg",
+          c1: "#22d3a7",
+          c2: "#00f0ff",
+          links: {},
+          bullets: []
+        },
+        {
+          id: "beanstalk",
+          name: "BeanstalkWar — Art Revamp",
+          ar: "",
+          initials: "BW",
+          filterCats: ["games"],
+          categories: "Game",
+          status: "In Dev",
+          summary: "Reimagined art & strategy game with a full visual overhaul and reworked combat.",
+          info: "A strategy game rebuilt with a complete art revamp, reworked characters and refined combat.",
+          tags: ["Unity", "C#", "Strategy", "Art Revamp"],
+          cover: "assets/covers/beanstalk.jpg",
+          c1: "#84cc16",
+          c2: "#00f0ff",
+          links: {},
+          bullets: []
+        },
+        {
+          id: "crazychess",
+          name: "Crazy Chess",
+          ar: "",
+          initials: "CC",
+          filterCats: ["games"],
+          categories: "Game",
+          status: "Playable",
+          summary: "Unconventional chaotic chess strategy where the classic rules are pushed to their limits.",
+          info: "An unconventional, chaotic take on chess strategy where familiar rules are pushed to their limits.",
+          tags: ["Unity", "C#", "Strategy", "Chess"],
+          cover: "assets/covers/crazychess.jpg",
+          c1: "#f59e0b",
+          c2: "#8b5cf6",
+          links: {
+            webgl: "play/crazy-chess/index.html",
+            apk: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/crazy-chess-v1/crazy.chess.android.apk",
+            windows: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/crazy-chess-v1/CrazyChess-Windows.zip"
+          },
+          bullets: []
+        },
+        {
+          id: "digestive",
+          name: "DigestiveQuest",
+          ar: "",
+          initials: "DQ",
+          filterCats: ["games", "apps"],
+          categories: "Game · App",
+          status: "In Dev",
+          summary: "Interactive educational science game & app exploring the human digestive system.",
+          info: "An interactive educational science game and app that explores the human digestive system through play.",
+          tags: ["Unity", "C#", "Education", "Science"],
+          cover: "assets/covers/digestive.jpg",
+          c1: "#f472b6",
+          c2: "#00f0ff",
+          links: {},
+          bullets: []
+        },
+        {
+          id: "quran",
+          name: "Rawdat Al Quran",
+          ar: "روضة القرآن الكريم",
+          initials: "RQ",
+          filterCats: ["games", "apps"],
+          categories: "Game · App",
+          status: "In Dev",
+          summary: "Interactive Islamic educational game & app for children — learning through play.",
+          info: "An interactive Islamic educational game and app for children, designed for learning through play.",
+          tags: ["Unity", "Education", "Arabic", "Kids"],
+          cover: "assets/covers/quran.jpg",
+          c1: "#34d399",
+          c2: "#8b5cf6",
+          links: {},
+          bullets: []
+        },
+        {
+          id: "aigamestudio",
+          name: "AI Game Studio",
+          ar: "",
+          initials: "AI",
+          filterCats: ["apps"],
+          categories: "App · Tool",
+          status: "Architecture",
+          summary: "Agentic AI suite with specialized agents, skills and servers for automated game quality & development.",
+          info: "An agentic AI suite: specialized agents, reusable skills, QA gate evaluation and MCP bridges between Blender and Unity for automated game production.",
+          tags: ["Agents", "MCP", "Unity", "Blender"],
+          cover: "assets/covers/aigamestudio.jpg",
+          c1: "#8b5cf6",
+          c2: "#00f0ff",
+          links: {},
+          bullets: [
+            "10 specialized agents (producer, 3D artists, rigging, Unity integration, QA)",
+            "Reusable skills: Blender->Mixamo pipeline, stylized level builder, URP texture packing",
+            "Quality gates with automated batch QA inside Unity",
+            "MCP bridges to Blender and Unity, plus structured telemetry"
+          ],
+          bulletKey: "architecture"
+        },
+        {
+          id: "batteries",
+          name: "Batteries System — go-batterie-php",
+          ar: "",
+          initials: "BT",
+          filterCats: ["apps"],
+          categories: "App · Web",
+          status: "Live Demo",
+          summary: "Web platform for mobile battery sales with a car-delivery service — catalog, vehicle search and WhatsApp ordering, backed by a PHP admin panel.",
+          info: "A web platform for mobile battery sales with a car-delivery service: branded battery catalog, vehicle search, cart and WhatsApp ordering, backed by a PHP API and a protected admin panel.",
+          tags: ["PHP", "JavaScript", "JSON", "Admin Panel"],
+          cover: "assets/covers/batteries.jpg",
+          c1: "#fbbf24",
+          c2: "#22d3a7",
+          links: { web: "demos/go-batterie/index.html" },
+          bullets: [
+            "Frontend: semantic HTML, responsive CSS, vanilla JavaScript",
+            "Backend: PHP API with authenticated admin routes",
+            "Data: JSON storage with atomic writes and locking",
+            "Security: secrets isolated in an ignored config.local.php"
+          ],
+          bulletKey: "details"
+        },
+        {
+          id: "marwen",
+          name: "Marwen Oueslati Photography",
+          ar: "",
+          initials: "MO",
+          filterCats: ["media"],
+          categories: "Web · Media",
+          status: "Live Demo",
+          summary: "Promotional photography portfolio and booking showcase — galleries, films and inquiry form, with a PHP/JSON backend and admin panel.",
+          info: "A promotional photography portfolio and booking showcase for a photographer: hero slideshow, photo and video galleries, and an inquiry form — backed by a PHP/JSON backend with an admin panel.",
+          tags: ["PHP", "JavaScript", "JSON", "Portfolio"],
+          cover: "assets/covers/marwen.jpg",
+          c1: "#e879f9",
+          c2: "#00f0ff",
+          links: { web: "demos/marwen-photography/index.html" },
+          bullets: []
+        },
+        {
+          id: "friends",
+          name: "Friends of the Magical Tree (GEO Animation World)",
+          ar: "",
+          initials: "FT",
+          filterCats: ["media"],
+          categories: "Media",
+          status: "Series",
+          summary: "Creative YouTube video series & storytelling channel with original animated content on GEO Animation World.",
+          info: "GEO Animation World — a creative YouTube channel with original animated stories and the Friends of the Magical Tree series.",
+          tags: ["YouTube", "Animation", "Storytelling"],
+          cover: "assets/covers/friends.jpg",
+          c1: "#22d3a7",
+          c2: "#84cc16",
+          links: { youtube: "https://www.youtube.com/@GEO_ANIMATION_WORLD" },
+          bullets: []
+        }
+      ];
+
+      const catalog = INITIAL_CATALOG.map((item) => ({
+        ...item,
+        tags: [...item.tags],
+        filterCats: [...item.filterCats],
+        links: { ...item.links },
+        bullets: [...(item.bullets || [])]
+      }));
+
+      let activeIndex = 0;
+      let activeOutTab = "full-js";
+
+      const pillsEl = document.getElementById("project-pills");
+      const countEl = document.getElementById("catalog-count");
+      const previewEl = document.getElementById("live-preview");
+      const outputEl = document.getElementById("output-code");
+      const copyFeedbackEl = document.getElementById("copy-feedback");
+
+      const fId = document.getElementById("f-id");
+      const fInitials = document.getElementById("f-initials");
+      const fName = document.getElementById("f-name");
+      const fAr = document.getElementById("f-ar");
+      const fCatLabel = document.getElementById("f-cat-label");
+      const fStatus = document.getElementById("f-status");
+      const fSummary = document.getElementById("f-summary");
+      const fInfo = document.getElementById("f-info");
+      const fTags = document.getElementById("f-tags");
+      const fCover = document.getElementById("f-cover");
+      const fC1 = document.getElementById("f-c1");
+      const fC1Hex = document.getElementById("f-c1-hex");
+      const fC2 = document.getElementById("f-c2");
+      const fC2Hex = document.getElementById("f-c2-hex");
+      const fWebgl = document.getElementById("f-webgl");
+      const fApk = document.getElementById("f-apk");
+      const fWindows = document.getElementById("f-windows");
+      const fWeb = document.getElementById("f-web");
+      const fYoutube = document.getElementById("f-youtube");
+      const fBullets = document.getElementById("f-bullets");
+      const catBoxes = Array.from(document.querySelectorAll('input[name="cat"]'));
+
+      function escHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function slugify(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "")
+          .slice(0, 24) || "newproject";
+      }
+
+      function renderPills() {
+        countEl.textContent = `${catalog.length} Projects`;
+        pillsEl.innerHTML = "";
+        catalog.forEach((item, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `proj-pill${idx === activeIndex ? " is-active" : ""}`;
+          btn.textContent = item.name || item.id || `Project ${idx + 1}`;
+          btn.addEventListener("click", () => {
+            activeIndex = idx;
+            loadForm(catalog[activeIndex]);
+            renderPills();
+          });
+          pillsEl.appendChild(btn);
+        });
+      }
+
+      function loadForm(item) {
+        fId.value = item.id || "";
+        fInitials.value = item.initials || "";
+        fName.value = item.name || "";
+        fAr.value = item.ar || "";
+        fCatLabel.value = item.categories || "";
+        fStatus.value = item.status || "Playable";
+        fSummary.value = item.summary || "";
+        fInfo.value = item.info || "";
+        fTags.value = (item.tags || []).join(", ");
+        fCover.value = item.cover || "";
+        fC1.value = item.c1 || "#00f0ff";
+        fC1Hex.value = item.c1 || "#00f0ff";
+        fC2.value = item.c2 || "#8b5cf6";
+        fC2Hex.value = item.c2 || "#8b5cf6";
+        fWebgl.value = item.links?.webgl || "";
+        fApk.value = item.links?.apk || "";
+        fWindows.value = item.links?.windows || "";
+        fWeb.value = item.links?.web || "";
+        fYoutube.value = item.links?.youtube || "";
+        fBullets.value = (item.bullets || []).join("\n");
+        catBoxes.forEach((cb) => {
+          cb.checked = (item.filterCats || []).includes(cb.value);
+        });
+        renderPreview();
+        renderOutput();
+      }
+
+      function syncCurrentFromForm() {
+        const item = catalog[activeIndex];
+        item.id = fId.value.trim() || "project";
+        item.initials = (fInitials.value.trim() || "PR").toUpperCase();
+        item.name = fName.value.trim() || "Untitled Project";
+        item.ar = fAr.value.trim();
+        item.filterCats = catBoxes.filter((cb) => cb.checked).map((cb) => cb.value);
+        if (!item.filterCats.length) item.filterCats = ["games"];
+        item.categories = fCatLabel.value.trim() || "Game";
+        item.status = fStatus.value;
+        item.summary = fSummary.value.trim();
+        item.info = fInfo.value.trim() || item.summary;
+        item.tags = fTags.value.split(",").map((t) => t.trim()).filter(Boolean);
+        item.cover = fCover.value.trim();
+        item.c1 = fC1Hex.value.trim() || "#00f0ff";
+        item.c2 = fC2Hex.value.trim() || "#8b5cf6";
+
+        const links = {};
+        if (fWebgl.value.trim()) links.webgl = fWebgl.value.trim();
+        if (fApk.value.trim()) links.apk = fApk.value.trim();
+        if (fWindows.value.trim()) links.windows = fWindows.value.trim();
+        if (fWeb.value.trim()) links.web = fWeb.value.trim();
+        if (fYoutube.value.trim()) links.youtube = fYoutube.value.trim();
+        item.links = links;
+
+        item.bullets = fBullets.value.split("\n").map((line) => line.trim()).filter(Boolean);
+
+        renderPills();
+        renderPreview();
+        renderOutput();
+      }
+
+      function statusClass(status) {
+        if (status === "In Dev") return "card-status--dev";
+        if (status === "Architecture") return "card-status--suite";
+        return "card-status--live";
+      }
+
+      function getPlatformsAndChips(item) {
+        const platforms = [];
+        const chips = [];
+        if (item.links.webgl || item.filterCats.includes("games")) {
+          if (!item.links.web || item.links.webgl) {
+            platforms.push({ cls: "pbadge--webgl", label: "WebGL" });
+            chips.push({ key: "webgl", label: "Play WebGL" });
+          }
+        }
+        if (item.links.web) {
+          platforms.push({ cls: "pbadge--web", label: "Web" });
+          chips.push({ key: "web", label: item.filterCats.includes("media") ? "Live Demo" : "Live Preview" });
+        }
+        if (item.links.apk || (item.filterCats.includes("games") && !item.links.youtube)) {
+          platforms.push({ cls: "pbadge--android", label: "Android" });
+          chips.push({ key: "apk", label: "Android APK" });
+        }
+        if (item.links.windows || (item.filterCats.includes("games") && !item.links.youtube)) {
+          platforms.push({ cls: "pbadge--windows", label: "Windows" });
+          chips.push({ key: "windows", label: "Windows" });
+        }
+        if (item.links.youtube) {
+          platforms.push({ cls: "pbadge--video", label: "YouTube" });
+          chips.push({ key: "youtube", label: "Watch on YouTube" });
+        }
+        if (!platforms.length) {
+          platforms.push({ cls: "pbadge--tool", label: "Tool" });
+          chips.push({ key: "architecture", label: "Explore Architecture" });
+        }
+        if (item.bullets && item.bullets.length && item.bulletKey === "details") {
+          chips.push({ key: "details", label: "Details" });
+        }
+        return { platforms, chips };
+      }
+
+      function renderPreview() {
+        const item = catalog[activeIndex];
+        const { platforms, chips } = getPlatformsAndChips(item);
+
+        const pbadgesHtml = platforms.map((p) => `<span class="pbadge ${p.cls}">${escHtml(p.label)}</span>`).join("");
+        const tagsHtml = item.tags.map((t) => `<li>${escHtml(t)}</li>`).join("");
+        const chipsHtml = chips.map((c) => `<button type="button" class="chip" data-platform="${c.key}">${escHtml(c.label)}</button>`).join("");
+        const arHtml = item.ar ? ` <span class="ar">${escHtml(item.ar)}</span>` : "";
+
+        previewEl.innerHTML = `
+          <article class="project-card glass is-visible">
+            <div class="card-visual" style="--c1:${escHtml(item.c1)};--c2:${escHtml(item.c2)}">
+              <span class="card-mark">${escHtml(item.initials)}</span>
+              <div class="card-platforms">${pbadgesHtml}</div>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="card-cat">${escHtml(item.categories)}</span>
+                <span class="card-status ${statusClass(item.status)}">${escHtml(item.status)}</span>
+              </div>
+              <h3>${escHtml(item.name)}${arHtml}</h3>
+              <p>${escHtml(item.summary || item.info)}</p>
+              <ul class="card-tags">${tagsHtml}</ul>
+              <div class="card-actions">${chipsHtml}</div>
+            </div>
+          </article>
+        `;
+
+        if (item.cover) {
+          const visual = previewEl.querySelector(".card-visual");
+          const img = document.createElement("img");
+          img.className = "card-cover";
+          img.alt = `${item.name} cover`;
+          img.addEventListener("load", () => visual.classList.add("has-cover"));
+          img.addEventListener("error", () => {
+            visual.classList.remove("has-cover");
+            img.remove();
+          });
+          visual.prepend(img);
+          img.src = item.cover;
+        }
+      }
+
+      function toAppJsObject(item) {
+        const displayName = item.ar ? `${item.name} — ${item.ar}` : item.name;
+        const obj = {
+          name: displayName,
+          initials: item.initials,
+          categories: item.categories,
+          cover: item.cover || `assets/covers/${item.id}.jpg`,
+          links: item.links,
+          info: item.info || item.summary
+        };
+        if (item.bullets && item.bullets.length) {
+          obj[item.bulletKey || "details"] = item.bullets;
+        }
+        return obj;
+      }
+
+      function renderCardHtml(item) {
+        const { platforms, chips } = getPlatformsAndChips(item);
+        const pbadges = platforms.map((p) => `                <span class="pbadge ${p.cls}">${escHtml(p.label)}</span>`).join("\n");
+        const tagsLis = item.tags.map((t) => `<li>${escHtml(t)}</li>`).join("");
+        const chipsHtml = chips.map((c) => `                <button class="chip" data-platform="${c.key}">${escHtml(c.label)}</button>`).join("\n");
+        const arHtml = item.ar ? ` <span class="ar">${escHtml(item.ar)}</span>` : "";
+
+        return `          <!-- ${item.name} -->
+          <article class="project-card glass reveal" data-categories="${item.filterCats.join(" ")}" data-project="${escHtml(item.id)}" data-tags="${escHtml(item.tags.join(" "))}">
+            <div class="card-visual" style="--c1:${escHtml(item.c1)};--c2:${escHtml(item.c2)}">
+              <span class="card-mark">${escHtml(item.initials)}</span>
+              <div class="card-platforms">
+${pbadges}
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="card-cat">${escHtml(item.categories)}</span>
+                <span class="card-status ${statusClass(item.status)}">${escHtml(item.status)}</span>
+              </div>
+              <h3>${escHtml(item.name)}${arHtml}</h3>
+              <p>${escHtml(item.summary || item.info)}</p>
+              <ul class="card-tags" aria-label="Tech stack">
+                ${tagsLis}
+              </ul>
+              <div class="card-actions">
+${chipsHtml}
+              </div>
+            </div>
+          </article>`;
+      }
+
+      function renderOutput() {
+        const item = catalog[activeIndex];
+        if (activeOutTab === "full-js") {
+          const all = {};
+          catalog.forEach((entry) => {
+            all[entry.id] = toAppJsObject(entry);
+          });
+          outputEl.value = `const PROJECTS = ${JSON.stringify(all, null, 2)};`;
+        } else if (activeOutTab === "single-js") {
+          const entry = toAppJsObject(item);
+          outputEl.value = `${JSON.stringify(item.id)}: ${JSON.stringify(entry, null, 2)}`;
+        } else if (activeOutTab === "card-html") {
+          outputEl.value = renderCardHtml(item);
+        } else {
+          outputEl.value = JSON.stringify(catalog, null, 2);
+        }
+      }
+
+      document.getElementById("project-form").addEventListener("input", (e) => {
+        if (e.target === fC1) fC1Hex.value = fC1.value;
+        if (e.target === fC1Hex && /^#[0-9a-f]{6}$/i.test(fC1Hex.value)) fC1.value = fC1Hex.value;
+        if (e.target === fC2) fC2Hex.value = fC2.value;
+        if (e.target === fC2Hex && /^#[0-9a-f]{6}$/i.test(fC2Hex.value)) fC2.value = fC2Hex.value;
+        syncCurrentFromForm();
+      });
+
+      document.getElementById("btn-default-cover").addEventListener("click", () => {
+        const id = fId.value.trim() || slugify(fName.value);
+        fCover.value = `assets/covers/${id}.jpg`;
+        syncCurrentFromForm();
+      });
+
+      document.getElementById("btn-new-project").addEventListener("click", () => {
+        const n = catalog.length + 1;
+        catalog.push({
+          id: `project${n}`,
+          name: `New Project ${n}`,
+          ar: "",
+          initials: `P${n}`,
+          filterCats: ["games"],
+          categories: "Game",
+          status: "Playable",
+          summary: "Describe the project briefly for the card.",
+          info: "Detailed description shown inside the platform modal.",
+          tags: ["Unity", "C#", "3D"],
+          cover: `assets/covers/project${n}.jpg`,
+          c1: "#00f0ff",
+          c2: "#8b5cf6",
+          links: {},
+          bullets: []
+        });
+        activeIndex = catalog.length - 1;
+        renderPills();
+        loadForm(catalog[activeIndex]);
+      });
+
+      document.querySelectorAll(".out-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeOutTab = tab.dataset.out;
+          document.querySelectorAll(".out-tab").forEach((t) => t.classList.toggle("is-active", t === tab));
+          renderOutput();
+        });
+      });
+
+      document.getElementById("btn-copy-code").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(outputEl.value);
+          copyFeedbackEl.textContent = "Copied to clipboard!";
+        } catch (err) {
+          outputEl.select();
+          document.execCommand("copy");
+          copyFeedbackEl.textContent = "Copied!";
+        }
+        setTimeout(() => { copyFeedbackEl.textContent = ""; }, 2400);
+      });
+
+      document.getElementById("btn-download-json").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "mgg-projects.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      renderPills();
+      loadForm(catalog[activeIndex]);
+    })();
+  </script>
+</body>
+</html>

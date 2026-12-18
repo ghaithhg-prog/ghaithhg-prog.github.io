@@ -171,6 +171,91 @@
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------------------------------------------------------- theme toggle */
+
+  const THEME_KEY = "mgg-theme";
+  const themeButtons = $$("[data-theme-toggle]");
+  const themeMeta = $("#meta-theme-color");
+
+  function getTheme() {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+
+  function applyTheme(theme, persist = true) {
+    const isLight = theme === "light";
+    if (isLight) {
+      document.documentElement.setAttribute("data-theme", "light");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isLight ? "#f4f7fc" : "#090d16");
+    }
+    themeButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(isLight));
+      if (btn.classList.contains("theme-toggle")) {
+        btn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+      }
+      const label = $("[data-theme-label]", btn);
+      if (label) label.textContent = isLight ? "Light" : "Dark";
+    });
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
+      } catch (e) {}
+    }
+    document.dispatchEvent(new CustomEvent("mgg:themechange", { detail: { theme: isLight ? "light" : "dark" } }));
+  }
+
+  themeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyTheme(getTheme() === "light" ? "dark" : "light", true);
+    });
+  });
+
+  applyTheme(getTheme(), false);
+
+  /* --------------------------------------------------------- project covers */
+
+  function initProjectCovers() {
+    $$(".project-card").forEach((card) => {
+      const id = card.dataset.project;
+      const visual = $(".card-visual", card);
+      if (!id || !visual) return;
+
+      const project = PROJECTS[id] || {};
+      const explicitCover = project.cover || card.dataset.cover || "";
+      const candidates = explicitCover
+        ? [explicitCover]
+        : [`assets/covers/${id}.jpg`, `assets/covers/${id}.png`];
+
+      const img = document.createElement("img");
+      img.className = "card-cover";
+      img.alt = `${project.name || id} cover artwork`;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      let index = 0;
+      img.addEventListener("load", () => {
+        visual.classList.add("has-cover");
+      });
+      img.addEventListener("error", () => {
+        index++;
+        if (index < candidates.length) {
+          img.src = candidates[index];
+        } else {
+          visual.classList.remove("has-cover");
+          img.remove();
+        }
+      });
+
+      visual.prepend(img);
+      img.src = candidates[0];
+    });
+  }
+
+  initProjectCovers();
+
   /* ------------------------------------------------ filtering + live search */
 
   const grid = $("#projects-grid");
@@ -179,6 +264,11 @@
   const searchInput = $("#project-search");
   const searchBox = searchInput ? searchInput.closest(".search-box") : null;
   const searchClear = $("#search-clear");
+  const heroSearchForm = $("#hero-search-form");
+  const heroSearchInput = $("#hero-search");
+  const heroSearchClear = $("#hero-search-clear");
+  const heroSearchHint = $("#hero-search-hint");
+  const projectsSection = $("#projects");
   const statusEl = $("#projects-status");
   const emptyState = $("#projects-empty");
   const emptyDesc = $("#projects-empty-desc");
@@ -273,6 +363,15 @@
 
     if (searchClear) searchClear.hidden = rawQuery.length === 0;
     if (searchBox) searchBox.classList.toggle("has-query", rawQuery.length > 0);
+    if (heroSearchClear) heroSearchClear.hidden = rawQuery.length === 0;
+    if (heroSearchHint) {
+      heroSearchHint.hidden = rawQuery.length === 0;
+      if (rawQuery.length > 0) {
+        heroSearchHint.textContent = visible === 0
+          ? "No matching projects — view results ↓"
+          : `${visible} matching ${visible === 1 ? "project" : "projects"} — view results ↓`;
+      }
+    }
 
     if (statusEl) {
       if (rawQuery && activeFilter !== "all") {
@@ -320,18 +419,27 @@
     });
   });
 
+  function setSearchQuery(value, source) {
+    searchQuery = value;
+    if (searchInput && source !== searchInput) searchInput.value = value;
+    if (heroSearchInput && source !== heroSearchInput) heroSearchInput.value = value;
+    applyProjectsFilter();
+  }
+
+  function scrollToProjects() {
+    if (!projectsSection) return;
+    projectsSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+
   if (searchInput) {
     searchInput.addEventListener("input", () => {
-      searchQuery = searchInput.value;
-      applyProjectsFilter();
+      setSearchQuery(searchInput.value, searchInput);
     });
 
     searchInput.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         if (searchInput.value) {
-          searchInput.value = "";
-          searchQuery = "";
-          applyProjectsFilter();
+          setSearchQuery("", null);
         } else {
           searchInput.blur();
         }
@@ -339,21 +447,56 @@
     });
   }
 
+  if (heroSearchInput) {
+    heroSearchInput.addEventListener("input", () => {
+      setSearchQuery(heroSearchInput.value, heroSearchInput);
+    });
+
+    heroSearchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        if (heroSearchInput.value) {
+          setSearchQuery("", null);
+        } else {
+          heroSearchInput.blur();
+        }
+      }
+    });
+  }
+
+  if (heroSearchForm) {
+    heroSearchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (heroSearchInput) setSearchQuery(heroSearchInput.value, heroSearchInput);
+      scrollToProjects();
+    });
+  }
+
   if (searchClear && searchInput) {
     searchClear.addEventListener("click", () => {
-      searchInput.value = "";
-      searchQuery = "";
-      applyProjectsFilter();
+      setSearchQuery("", null);
       searchInput.focus();
     });
   }
 
+  if (heroSearchClear && heroSearchInput) {
+    heroSearchClear.addEventListener("click", () => {
+      setSearchQuery("", null);
+      heroSearchInput.focus();
+    });
+  }
+
+  $$(".quick-tag").forEach((tagBtn) => {
+    tagBtn.addEventListener("click", () => {
+      const term = tagBtn.dataset.searchTerm || tagBtn.textContent.trim();
+      setSearchQuery(term, null);
+      scrollToProjects();
+    });
+  });
+
   if (emptyClear) {
     emptyClear.addEventListener("click", () => {
-      if (searchInput) searchInput.value = "";
-      searchQuery = "";
       activeFilter = "all";
-      applyProjectsFilter();
+      setSearchQuery("", null);
       if (searchInput) searchInput.focus();
     });
   }
@@ -632,7 +775,9 @@
     let dots = [];
     let raf = 0;
 
-    const COLORS = ["0, 240, 255", "139, 92, 246", "125, 211, 252"];
+    const DARK_COLORS = ["0, 240, 255", "139, 92, 246", "125, 211, 252"];
+    const LIGHT_COLORS = ["2, 132, 199", "109, 40, 217", "37, 99, 235"];
+    const palette = () => (getTheme() === "light" ? LIGHT_COLORS : DARK_COLORS);
 
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -645,6 +790,7 @@
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+      const colors = palette();
       const count = Math.min(70, Math.round((width * height) / 22000));
       dots = Array.from({ length: count }, () => ({
         x: Math.random() * width,
@@ -652,9 +798,16 @@
         vx: (Math.random() - 0.5) * 0.22,
         vy: (Math.random() - 0.5) * 0.22,
         r: Math.random() * 1.6 + 0.5,
-        c: COLORS[Math.floor(Math.random() * COLORS.length)]
+        c: colors[Math.floor(Math.random() * colors.length)]
       }));
     }
+
+    document.addEventListener("mgg:themechange", () => {
+      const colors = palette();
+      dots.forEach((d, idx) => {
+        d.c = colors[idx % colors.length];
+      });
+    });
 
     function draw() {
       ctx.clearRect(0, 0, width, height);

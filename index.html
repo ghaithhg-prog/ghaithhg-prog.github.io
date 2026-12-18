@@ -5,10 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mohamed Ghaith Guirat (MGG) — Game Developer &amp; Software Engineer</title>
   <meta name="description" content="Official portfolio of Mohamed Ghaith Guirat (MGG) — Game Developer, Software Engineer and Full-Stack Web Creator. Unity games, apps, AI systems and web platforms.">
-  <meta name="theme-color" content="#090d16">
-  <meta property="og:title" content="Mohamed Ghaith Guirat (MGG) — Game Developer">
-  <meta property="og:description" content="Game Development first. Software, AI and Full-Stack Web Engineering.">
+  <meta name="keywords" content="Mohamed Ghaith Guirat, MGG, Game Developer, Unity Developer, Software Engineer, Full-Stack Web Developer, C#, PHP, JavaScript, AI Automation">
+  <meta name="author" content="Mohamed Ghaith Guirat">
+  <meta name="theme-color" content="#090d16" id="meta-theme-color">
+  <link rel="canonical" href="https://ghaithhg-prog.github.io/">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="MGG — Mohamed Ghaith Guirat">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ghaithhg-prog.github.io/">
+  <meta property="og:title" content="Mohamed Ghaith Guirat (MGG) — Game Developer &amp; Software Engineer">
+  <meta property="og:description" content="Game Development first. Unity games, software engineering, AI automation, and full-stack web platforms by Mohamed Ghaith Guirat.">
+  <meta property="og:image" content="https://ghaithhg-prog.github.io/assets/logo.png">
+  <meta property="og:image:alt" content="Mohamed Ghaith Guirat (MGG) Portfolio Emblem">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mohamed Ghaith Guirat (MGG) — Game Developer &amp; Software Engineer">
+  <meta name="twitter:description" content="Unity games, software engineering, AI automation, and full-stack web platforms by Mohamed Ghaith Guirat.">
+  <meta name="twitter:image" content="https://ghaithhg-prog.github.io/assets/logo.png">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mgg-theme");
+        if (saved === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          var meta = document.getElementById("meta-theme-color");
+          if (meta) meta.setAttribute("content", "#f4f7fc");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mohamed Ghaith Guirat",
+      "alternateName": "MGG",
+      "url": "https://ghaithhg-prog.github.io/",
+      "image": "https://ghaithhg-prog.github.io/assets/logo.png",
+      "jobTitle": "Game Developer & Software Engineer",
+      "description": "Game Developer, Software Engineer, and Full-Stack Web Creator building Unity games, software systems, AI automation, and web platforms.",
+      "email": "mailto:ghaithhg@gmail.com",
+      "telephone": "+21625966852",
+      "sameAs": [
+        "https://github.com/ghaithhg-prog",
+        "https://www.youtube.com/@GEO_ANIMATION_WORLD",
+        "https://www.facebook.com/ghaithg/"
+      ]
+    }
+  </script>
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +91,7 @@
             </defs>
             <path d="M24 3.5 41.5 13.5v21L24 44.5 6.5 34.5v-21L24 3.5Z" fill="url(#mgg-fill)" stroke="url(#mgg-grad)" stroke-width="2" stroke-linejoin="round"/>
             <path d="M24 7.5 38 15.5v17L24 40.5 10 32.5v-17L24 7.5Z" stroke="#94a3b8" stroke-opacity="0.2" stroke-width="1"/>
-            <path d="M14.5 31V17.5l9.5 8.5 9.5-8.5V31" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="brand-svg-m" d="M14.5 31V17.5l9.5 8.5 9.5-8.5V31" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M14.5 31V17.5l9.5 8.5 9.5-8.5V31" stroke="url(#mgg-grad)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
             <circle cx="24" cy="3.5" r="1.6" fill="#00f0ff"/>
             <circle cx="24" cy="44.5" r="1.6" fill="#8b5cf6"/>
@@ -67,11 +115,27 @@
         <a href="#projects" class="nav-link nav-quick" data-quick-filter="apps">Software</a>
         <a href="#projects" class="nav-link nav-quick" data-quick-filter="media">Web</a>
         <a href="#contact" class="nav-link">Contact</a>
+        <button type="button" class="nav-theme-item" data-theme-toggle aria-label="Toggle light or dark mode" aria-pressed="false">
+          <span class="nav-theme-label">Theme</span>
+          <span class="nav-theme-pill" data-theme-label>Dark</span>
+        </button>
       </nav>
 
-      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Toggle light / dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -99,6 +163,38 @@
           Game development is my core craft — backed by strong engineering, AI automation and
           full-stack delivery from first prototype to shipped product.
         </p>
+
+        <form class="hero-search reveal" id="hero-search-form" role="search" aria-label="Quick project search">
+          <div class="hero-search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="hero-search"
+              class="hero-search-input"
+              placeholder="Search games, apps, or tech (e.g. Unity, WebGL, PHP, AI)..."
+              aria-label="Instant search across all games, apps, and services"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button type="button" class="search-clear" id="hero-search-clear" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <button type="submit" class="btn btn-primary hero-search-btn">Search</button>
+          </div>
+          <div class="hero-search-meta">
+            <div class="hero-search-tags" aria-label="Popular search keywords">
+              <span>Try:</span>
+              <button type="button" class="quick-tag" data-search-term="Unity">Unity</button>
+              <button type="button" class="quick-tag" data-search-term="WebGL">WebGL</button>
+              <button type="button" class="quick-tag" data-search-term="PHP">PHP</button>
+              <button type="button" class="quick-tag" data-search-term="AI">AI</button>
+            </div>
+            <a href="#projects" class="hero-search-hint" id="hero-search-hint" hidden></a>
+          </div>
+        </form>
 
         <div class="hero-actions reveal">
           <a href="#projects" class="btn btn-primary">
