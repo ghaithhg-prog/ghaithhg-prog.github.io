@@ -608,7 +608,7 @@
       primary.className = "btn btn-primary";
       primary.href = url;
       primary.target = "_blank";
-      primary.rel = "noopener";
+      primary.rel = "noopener noreferrer";
       primary.textContent = platform.action;
       modalActions.appendChild(primary);
     } else {
@@ -626,7 +626,7 @@
     gh.className = "btn btn-ghost";
     gh.href = GITHUB_PROFILE;
     gh.target = "_blank";
-    gh.rel = "noopener";
+    gh.rel = "noopener noreferrer";
     gh.textContent = "Follow on GitHub";
     modalActions.appendChild(gh);
 
