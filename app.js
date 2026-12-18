@@ -32,7 +32,11 @@
       name: "Love Quest",
       initials: "LQ",
       categories: "Game",
-      links: {},
+      links: {
+        webgl: "play/love-quest/index.html",
+        apk: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/love-quest-v1/LoveQuest.apk",
+        windows: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/love-quest-v1/Love.Quest.Windows.zip"
+      },
       info: "A stylized 3D puzzle-adventure with story-driven levels, character animation and collectible progression."
     },
     maqamat: {
