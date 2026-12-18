@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://api.github.com https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <title>MGG Portfolio Admin — Project Generator</title>
@@ -202,7 +202,11 @@
       font-weight: 700;
     }
     [data-theme="light"] .proj-pill { background: rgba(15, 23, 42, 0.04); }
-    [data-theme="light"] .proj-pill.is-active { color: #ffffff; }
+    [data-theme="light"] .proj-pill.is-active {
+      background: linear-gradient(100deg, #0284c7, #6d28d9);
+      border-color: transparent;
+      color: #ffffff;
+    }
 
     .form-grid {
       display: grid;

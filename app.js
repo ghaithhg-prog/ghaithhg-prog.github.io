@@ -21,6 +21,11 @@
       name: "MASAR",
       initials: "M",
       categories: "Game",
+      cover: "assets/covers/masar.jpg",
+      previews: [
+        "assets/previews/masar-1.jpg",
+        "assets/previews/masar-2.jpg"
+      ],
       links: {
         webgl: "play/masar/index.html",
         apk: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/masar-v1/MASAR.apk",
@@ -32,6 +37,11 @@
       name: "Love Quest",
       initials: "LQ",
       categories: "Game",
+      cover: "assets/covers/lovequest.jpg",
+      previews: [
+        "assets/previews/lovequest-1.jpg",
+        "assets/previews/lovequest-2.jpg"
+      ],
       links: {
         webgl: "play/love-quest/index.html",
         apk: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/love-quest-v1/LoveQuest.apk",
@@ -57,6 +67,12 @@
       name: "Crazy Chess",
       initials: "CC",
       categories: "Game",
+      cover: "assets/covers/crazychess.jpg",
+      previews: [
+        "assets/previews/crazychess-1.jpg",
+        "assets/previews/crazychess-2.jpg",
+        "assets/previews/crazychess-3.jpg"
+      ],
       links: {
         webgl: "play/crazy-chess/index.html",
         apk: "https://github.com/ghaithhg-prog/ghaithhg-prog.github.io/releases/download/crazy-chess-v1/crazy.chess.android.apk",
@@ -95,6 +111,11 @@
       name: "Batteries System — go-batterie-php",
       initials: "BT",
       categories: "App · Web",
+      cover: "assets/covers/batteries.jpg",
+      previews: [
+        "assets/previews/batteries-1.jpg",
+        "assets/previews/batteries-2.jpg"
+      ],
       links: { web: "demos/go-batterie/index.html" },
       info: "A web platform for mobile battery sales with a car-delivery service: branded battery catalog, vehicle search, cart and WhatsApp ordering, backed by a PHP API and a protected admin panel.",
       details: [
@@ -108,6 +129,12 @@
       name: "Marwen Oueslati Photography",
       initials: "MO",
       categories: "Web · Media",
+      cover: "assets/covers/marwen.jpg",
+      previews: [
+        "assets/previews/marwen-1.jpg",
+        "assets/previews/marwen-2.jpg",
+        "assets/previews/marwen-3.jpg"
+      ],
       links: { web: "demos/marwen-photography/index.html" },
       info: "A promotional photography portfolio and booking showcase for a photographer: hero slideshow, photo and video galleries, and an inquiry form — backed by a PHP/JSON backend with an admin panel."
     },
@@ -224,10 +251,8 @@
       if (!id || !visual) return;
 
       const project = PROJECTS[id] || {};
-      const explicitCover = project.cover || card.dataset.cover || "";
-      const candidates = explicitCover
-        ? [explicitCover]
-        : [`assets/covers/${id}.jpg`, `assets/covers/${id}.png`];
+      const coverSrc = project.cover || card.dataset.cover || "";
+      if (!coverSrc) return;
 
       const img = document.createElement("img");
       img.className = "card-cover";
@@ -235,26 +260,176 @@
       img.loading = "lazy";
       img.decoding = "async";
 
-      let index = 0;
       img.addEventListener("load", () => {
         visual.classList.add("has-cover");
       });
       img.addEventListener("error", () => {
-        index++;
-        if (index < candidates.length) {
-          img.src = candidates[index];
-        } else {
-          visual.classList.remove("has-cover");
-          img.remove();
-        }
+        visual.classList.remove("has-cover");
+        img.remove();
       });
 
       visual.prepend(img);
-      img.src = candidates[0];
+      img.src = coverSrc;
     });
   }
 
   initProjectCovers();
+
+  /* ------------------------------------------------ Steam-style hover previews */
+
+  function initHoverPreviews() {
+    const SLIDE_DURATION = 1900;
+
+    $$(".project-card").forEach((card) => {
+      const id = card.dataset.project;
+      const visual = $(".card-visual", card);
+      const project = PROJECTS[id] || {};
+      const videoSrc = project.video || card.dataset.previewVideo || "";
+      const previewList = Array.isArray(project.previews) ? project.previews.filter(Boolean) : [];
+      if (!visual || (!videoSrc && !previewList.length)) return;
+
+      let layer = null;
+      let badge = null;
+      let progressWrap = null;
+      let videoEl = null;
+      let slides = [];
+      let segs = [];
+      let timer = 0;
+      let hovered = false;
+      let current = 0;
+
+      function ensureLayer() {
+        if (layer) return;
+
+        layer = document.createElement("div");
+        layer.className = "card-preview-layer";
+        layer.setAttribute("aria-hidden", "true");
+
+        badge = document.createElement("span");
+        badge.className = "card-preview-badge";
+        badge.textContent = videoSrc ? "Video" : "Preview";
+
+        if (videoSrc) {
+          videoEl = document.createElement("video");
+          videoEl.className = "card-preview-video";
+          videoEl.src = videoSrc;
+          videoEl.muted = true;
+          videoEl.loop = true;
+          videoEl.playsInline = true;
+          videoEl.preload = "metadata";
+          videoEl.addEventListener("canplay", () => {
+            if (!hovered) return;
+            videoEl.classList.add("is-active");
+            visual.classList.add("is-previewing");
+            videoEl.play().catch(() => {});
+          });
+          layer.appendChild(videoEl);
+        } else {
+          progressWrap = document.createElement("div");
+          progressWrap.className = "card-progress";
+          progressWrap.style.setProperty("--preview-duration", `${SLIDE_DURATION}ms`);
+
+          slides = previewList.map((src) => {
+            const img = document.createElement("img");
+            img.className = "card-preview-slide";
+            img.alt = "";
+            img.decoding = "async";
+            img.src = src;
+            layer.appendChild(img);
+
+            const seg = document.createElement("span");
+            seg.className = "card-progress-seg";
+            const fill = document.createElement("span");
+            fill.className = "card-progress-fill";
+            seg.appendChild(fill);
+            progressWrap.appendChild(seg);
+            return img;
+          });
+          segs = Array.from(progressWrap.children);
+        }
+
+        visual.appendChild(layer);
+        visual.appendChild(badge);
+        if (progressWrap) visual.appendChild(progressWrap);
+      }
+
+      function showSlide(index) {
+        current = index % slides.length;
+        slides.forEach((img, idx) => {
+          img.classList.remove("is-active");
+          if (idx === current) {
+            void img.offsetWidth;
+            img.classList.add("is-active");
+          }
+        });
+        segs.forEach((seg, idx) => {
+          seg.classList.remove("is-active", "is-done");
+          if (idx < current) {
+            seg.classList.add("is-done");
+          } else if (idx === current) {
+            void seg.offsetWidth;
+            seg.classList.add("is-active");
+          }
+        });
+      }
+
+      function startSlideshow() {
+        const firstImg = slides[0];
+        if (!firstImg) return;
+
+        const begin = () => {
+          if (!hovered) return;
+          visual.classList.add("is-previewing");
+          showSlide(0);
+          clearInterval(timer);
+          if (slides.length > 1) {
+            timer = setInterval(() => {
+              if (!hovered) return;
+              showSlide(current + 1);
+            }, SLIDE_DURATION);
+          }
+        };
+
+        if (firstImg.complete && firstImg.naturalWidth > 0) {
+          begin();
+        } else {
+          firstImg.addEventListener("load", begin, { once: true });
+        }
+      }
+
+      card.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "touch") return;
+        hovered = true;
+        ensureLayer();
+        if (videoEl) {
+          if (videoEl.readyState >= 2) {
+            videoEl.classList.add("is-active");
+            visual.classList.add("is-previewing");
+            videoEl.play().catch(() => {});
+          } else {
+            videoEl.load();
+          }
+        } else {
+          startSlideshow();
+        }
+      });
+
+      card.addEventListener("pointerleave", () => {
+        hovered = false;
+        clearInterval(timer);
+        visual.classList.remove("is-previewing");
+        if (videoEl) {
+          videoEl.pause();
+          videoEl.currentTime = 0;
+          videoEl.classList.remove("is-active");
+        }
+        slides.forEach((img) => img.classList.remove("is-active"));
+        segs.forEach((seg) => seg.classList.remove("is-active", "is-done"));
+      });
+    });
+  }
+
+  initHoverPreviews();
 
   /* ------------------------------------------------ filtering + live search */
 
